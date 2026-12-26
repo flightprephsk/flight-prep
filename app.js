@@ -105,28 +105,30 @@ const sel=()=>`<select data-p="info.at"><option value="">선택</option>${AT.map
 const fn=x=>{const r=S.info.fl[x==='o'?0:1];return r&&r.on&&r.n?`<span>KE${esc(r.n)}</span>`:''};
 const KP=(p,ph,k)=>`<input type="text" readonly inputmode="none" data-kp="${k}" data-p="${p}" value="${esc(gp(p))}" placeholder="${ph}">`;
 const FL2=()=>S.info.fl.map((r,i)=>{const p='info.fl.'+i;return `<div class="sw"><button class="dl" data-a="del" data-p="info.fl" data-i="${i}">삭제</button><div class="row fl${r.on?' on':''}" data-on="${p}.on"><label><span>편명</span><span class="pf"><b>KE</b>${KP(p+'.n','편명','n')}</span></label><label><span>UTC</span>${KP(p+'.u','DEP-ARR','utc')}</label></div></div>`}).join('')+`<button class="add" data-a="add" data-p="info.fl" data-k="n,u" aria-label="편 추가">+</button>`;
-const TD=(x,f)=>{const p='memo.'+x+'.'+f[0];return `<h3>${f[1]}</h3>`+gp(p).map((r,i)=>`<div class="sw"><button class="dl" data-a="del" data-p="${p}" data-i="${i}">삭제</button><div class="td${r.c?' done':''}"><button class="ck" data-a="ck" data-p="${p}.${i}.c" aria-label="완료"></button><textarea class="tt" rows="1" data-p="${p}.${i}.t">${esc(r.t)}</textarea></div></div>`).join('')+`<button class="add" data-a="add" data-p="${p}" data-k="t" aria-label="${f[1]} 추가">+</button>`};
+const TD=(x,f)=>{const p='memo.'+x+'.'+f[0];return `<h3${f[0]==='k'?' class="kh"':''}>${f[1]}${f[0]==='k'?`<label class="hb3">PDF 불러오기<input type="file" accept="application/pdf,.pdf" data-pdf="${x}"></label>`:''}</h3>`+gp(p).map((r,i)=>`<div class="sw"><button class="dl" data-a="del" data-p="${p}" data-i="${i}">삭제</button><div class="td${r.c?' done':''}"><button class="ck" data-a="ck" data-p="${p}.${i}.c" aria-label="완료"></button><textarea class="tt" rows="1" data-p="${p}.${i}.t">${esc(r.t)}</textarea></div></div>`).join('')+`<button class="add" data-a="add" data-p="${p}" data-k="t" aria-label="${f[1]} 추가">+</button>`};
 const rv2=(r,i)=>{const p='rev.'+i+'.';return `<div class="sw rvw"><button class="dl" data-a="delrev" data-i="${i}">삭제</button><details class="card rv" data-i="${i}" ${i===ex?'open':''}><summary><b class="sd">${esc(r.d)}</b><span class="sr">${esc(r.r)}</span><span class="sc">${esc(r.c)}</span></summary><div class="rvf"><label class="s3"><span>날짜</span><span class="dt"><b>${esc(r.d)}</b>${I(p+'d','','','date')}</span></label><label class="s3"><span>노선</span>${I(p+'r','ICN-PEK','up')}</label><label class="s2"><span>성함</span>${IM(p+'c','',4)}</label><label class="s2"><span>사번</span>${IM(p+'e','',7,'numeric')}</label><label class="s2"><span>경력</span>${IM(p+'k','기종',10)}</label>${dirs.map(([x,n])=>`<div class="s6 rvd ${x}"><b>${n}</b><label><span>SID</span>${PK(p+x+'sd','sid',x)}</label><label><span>STAR</span>${PK(p+x+'s','star',x)}</label>${x==='i'?`<label class="w2"><span>INIT ALT</span>${KP(p+'ia','','alt')}</label>`:''}</div>`).join('')}<label class="s6"><span>기타</span>${T(p+'t')}</label></div></details></div>`};
 const AS=(l,v)=>`<div class="apf"><span>${l}</span><b class="apx">${esc(v)}</b><b class="ic">${ic(v)}</b></div>`;
 const AB=(p,l,ph)=>`<label class="apf"><span>${l}</span>${I(p,ph,'ap')}<b class="ic" data-ic="${p}">${ic(gp(p))}</b></label>`;
 const IM=(p,ph,mx,md)=>`<input type="text" data-p="${p}" value="${esc(gp(p))}" placeholder="${ph}" maxlength="${mx}"${md?` inputmode="${md}"${md==='numeric'?' data-num="1"':''}`:''} autocomplete="off">`;
 const ROLES=['DEL','APN','GND','TWR','DEP','CTL','ARR','APPR','CPNY','기타'];
 let RE='';
+const RGR={DEL:'g',APN:'g',GND:'g',TWR:'t',DEP:'a',APPR:'a',ARR:'a',CTL:'c'};
 const RB=(r,p)=>{const own=r.k==='기타';if(own&&(!r.ko||RE===p))return `<input class="rl" data-fw="1" data-ro="${p}" data-p="${p}.ko" value="${esc(r.ko)}" placeholder="입력" maxlength="12" enterkeyhint="done" autocomplete="off" spellcheck="false">`;
- return `<select class="rl" data-re="${p}"${own?' data-fw="1"':''} data-p="${p}.k"><option value="">-</option>${ROLES.map(o=>`<option value="${o}"${r.k===o?' selected':''}>${o==='기타'&&own?esc(r.ko):o}</option>`).join('')}${own?'<option value="__e">직접 입력</option>':''}</select>`};
+ return `<select class="rl r-${RGR[r.k]||'e'}" data-re="${p}"${own?' data-fw="1"':''} data-p="${p}.k"><option value="">-</option>${ROLES.map(o=>`<option value="${o}"${r.k===o?' selected':''}>${o==='기타'&&own?esc(r.ko):o}</option>`).join('')}${own?'<option value="__e">직접 입력</option>':''}</select>`};
 const FR=(x,r,i)=>{const p='frq.'+x+'.'+i;return `<div class="sw fq" data-d="${x}" data-i="${i}"><button class="dl" data-a="del" data-p="frq.${x}" data-i="${i}">삭제</button><div class="row fr"><div class="fh"><input class="fnm" data-fw="1" data-p="${p}.n" value="${esc(r.n)}" placeholder="관제기관" autocomplete="off" spellcheck="false">${RB(r,p)}<button class="rg" aria-label="길게 눌러 순서 이동">≡</button></div><div class="fcs" data-p="${p}.fs">${r.fs.map((q,j)=>`<div class="fc" data-j="${j}">${KP(p+'.fs.'+j+'.f','000.0','frq')}<button class="fx" data-a="del" data-p="${p}.fs" data-i="${j}" aria-label="주파수 삭제">×</button></div>`).join('')}<button class="add" data-a="add" data-p="${p}.fs" data-k="f" aria-label="주파수 추가">+</button></div></div></div>`};
 const mv=(x,k)=>KP('memo.'+x+'.'+k,'','eng');
 const PK=(p,k,x)=>`<input type="text" readonly data-pick="${k}" data-dir="${x}" data-p="${p}" value="${esc(gp(p))}" placeholder="선택 또는 입력">`;
-const HF=()=>S.info.fl.map((r,i)=>{if(!(r.on&&r.n))return '';const x=i===0?'o':i===1?'i':null,v=x&&S.memo[x]&&(S.mo||{})[x]!==false&&S.memo[x].fl;return `<div class="cf${i===1?' i':''}"><b>KE${esc(r.n)}</b>${r.u||v?`<span>${r.u?`<i>${esc(r.u)}<u>UTC</u></i>`:''}${v?`<i><u>Init ALT</u>${esc(v)}</i>`:''}</span>`:''}</div>`}).join('');
+const HF=()=>S.info.fl.map((r,i)=>{if(!(r.on&&r.n))return '';const x=i===0?'o':i===1?'i':null,v=x&&S.memo[x]&&(S.mo||{})[x]!==false&&!folded('m'+x)&&S.memo[x].fl;return `<div class="cf${i===1?' i':''}"><b>KE${esc(r.n)}</b>${r.u||v?`<span>${r.u?`<i>${esc(r.u)}<u>UTC</u></i>`:''}${v?`<i><u>Init ALT</u>${esc(v)}</i>`:''}</span>`:''}</div>`}).join('');
 const dirs=[['o','Outbound'],['i','Inbound']];
 const TKO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19v2h-19zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 1.82 3.16.77 1.33 1.6-.43 5.31-1.42 4.35-1.16L21 11.49c.81-.23 1.28-1.05 1.07-1.85z"/></svg>';
 const LND='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19v2h-19zm7.18-5.73l4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.43z"/></svg>';
 const rt=x=>{const a=(S.info.dp||'').toUpperCase(),b=(S.info.ar||'').toUpperCase();if(!a||!b)return '';return x==='o'?a+' → '+b:b+' → '+a};
-const H2=(x,n,extra)=>`<h2><span>${n}</span><span class="rt">${esc(rt(x))}${extra||''}</span></h2>`;
+const H2=(x,n,extra,k,btn)=>k?`<h2 class="fh2"><button class="fd" data-a="fold" data-k="${k+x}" aria-expanded="${!folded(k+x)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>${n}</button><span class="rt">${esc(rt(x))}${extra||''}</span>${btn||''}</h2>`:`<h2><span>${n}</span><span class="rt">${esc(rt(x))}${extra||''}</span></h2>`;
+const FB=k=>`<div class="fb"${folded(k)?' hidden':''}>`;
 const V={
-info(){return `<section class="card"><div class="ap3">${AS('출발',S.info.dp)}${AS('도착',S.info.ar)}${AB('info.al','교체','---')}</div><h3>편명</h3>${FL2()}<div class="row ac"><label><span>기종</span>${sel()}</label><label><span>기체</span><span class="pf"><b>HL</b>${KP('info.ac','0000','n')}</span></label></div></section><section class="card"><h2>Crew</h2>${L('info.cr',[['n','이름'],['e','사번'],['d','Duty','dc']],'Crew 추가','cr')}</section><div class="cols">${dirs.map(d=>`<section class="card ${d[0]} st">${H2(d[0],d[1]+' 셋업')}<h3 class="ph dep">${TKO}DEP</h3>${L('info.'+d[0]+'.dep',[['rwy','RWY','','rwy'],['sid','SID'],['alt','ALT','','alt'],['cg','C/G','','cg'],['fix','FIX']],'DEP 추가','dp')}<hr class="sep"><h3 class="ph arr">${LND}ARR</h3>${L('info.'+d[0]+'.arr',[['rwy','RWY','','rwy'],['ty','Type','up'],['arr','ARR'],['tx','Tx']],'ARR 추가','ar')}</section>`).join('')}</div><button class="wide" data-a="newfl">새 비행으로 비우기<small>기종 · 기체 · Crew만 비워요</small></button>`},
-frq(){return `<div class="cols frq B">${dirs.map(d=>`<section class="card ${d[0]}">${H2(d[0],d[1])}${S.frq[d[0]].map((r,i)=>FR(d[0],r,i)).join('')}<button class="add" data-a="addfr" data-d="${d[0]}" aria-label="ATC 구간 추가">+</button></section>`).join('')}</div>`},
-memo(){return `<div class="cols">${dirs.map(d=>`<section class="card ${d[0]}">${H2(d[0],d[1],fn(d[0]))}<details class="mm" data-mo="${d[0]}"${(S.mo||{})[d[0]]===false?'':' open'}><summary>VOR U/S · ${d[0]==='o'?'CI · AMPS · ':''}RQF · Init ALT · Time · Fuel</summary><div class="tl vor"><span>VOR U/S</span><div class="v4">${mv(d[0],'v1')}${mv(d[0],'v2')}${mv(d[0],'v3')}${mv(d[0],'v4')}</div></div>${d[0]==='o'?`<div class="tl2"><label class="tl"><span>CI</span>${mi('o','ci')}</label><label class="tl"><span>AMPS</span>${mi('o','am')}</label></div>`:''}<div class="tl2"><label class="tl"><span>RQF</span>${mi(d[0],'rq')}</label><label class="tl"><span>Init ALT</span>${KP('memo.'+d[0]+'.fl','','alt')}</label></div><div class="tl2"><label class="tl"><span>Time</span>${KP('memo.'+d[0]+'.tm','','tm')}</label><label class="tl"><span>Fuel</span>${KP('memo.'+d[0]+'.fu','','fu')}</label></div></details>${[['k','K-file'],['n','NOTAM'],['f','FLEET NOTICE']].map(f=>TD(d[0],f)).join('')}</section>`).join('')}</div>`},
+info(){return `<section class="card"><div class="ap3">${AS('출발',S.info.dp)}${AS('도착',S.info.ar)}${AB('info.al','교체','---')}</div><h3>편명</h3>${FL2()}<div class="row ac"><label><span>기종</span>${sel()}</label><label><span>기체</span><span class="pf"><b>HL</b>${KP('info.ac','0000','n')}</span></label></div></section><section class="card"><h2>Crew</h2>${L('info.cr',[['n','이름'],['e','사번'],['d','Duty','dc']],'Crew 추가','cr')}</section><div class="cols">${dirs.map(d=>`<section class="card ${d[0]} st">${H2(d[0],d[1]+' 셋업','','x',`<button class="hb2" data-a="imp" data-x="${d[0]}">불러오기</button>`)}${FB('x'+d[0])}<h3 class="ph dep">${TKO}DEP</h3>${L('info.'+d[0]+'.dep',[['rwy','RWY','','rwy'],['sid','SID'],['alt','ALT','','alt'],['cg','C/G','','cg'],['fix','FIX']],'DEP 추가','dp')}<hr class="sep"><h3 class="ph arr">${LND}ARR</h3>${L('info.'+d[0]+'.arr',[['rwy','RWY','','rwy'],['ty','Type','up'],['arr','ARR'],['tx','Tx']],'ARR 추가','ar')}</div></section>`).join('')}</div><button class="wide" data-a="newfl">새 비행으로 비우기<small>기종 · 기체 · Crew만 비워요</small></button>`},
+frq(){return `<div class="cols frq B">${dirs.map(d=>`<section class="card ${d[0]}">${H2(d[0],d[1],'','q',d[0]==='i'?'<button class="hb2" data-a="rvf">↩ 역순 불러오기</button>':'')}${FB('q'+d[0])}${S.frq[d[0]].map((r,i)=>FR(d[0],r,i)).join('')}<button class="add" data-a="addfr" data-d="${d[0]}" aria-label="ATC 구간 추가">+</button></div></section>`).join('')}</div>`},
+memo(){return `<div class="cols">${dirs.map(d=>`<section class="card ${d[0]}">${H2(d[0],d[1],fn(d[0]),'m',`<button class="hb2" data-a="impm" data-x="${d[0]}">불러오기</button>`)}${FB('m'+d[0])}<details class="mm" data-mo="${d[0]}"${(S.mo||{})[d[0]]===false?'':' open'}><summary>VOR U/S · ${d[0]==='o'?'CI · AMPS · ':''}RQF · Init ALT · Time · Fuel</summary><div class="tl vor"><span>VOR U/S</span><div class="v4">${mv(d[0],'v1')}${mv(d[0],'v2')}${mv(d[0],'v3')}${mv(d[0],'v4')}</div></div>${d[0]==='o'?`<div class="tl2"><label class="tl"><span>CI</span>${mi('o','ci')}</label><label class="tl"><span>AMPS</span>${mi('o','am')}</label></div>`:''}<div class="tl2"><label class="tl"><span>RQF</span>${mi(d[0],'rq')}</label><label class="tl"><span>Init ALT</span>${KP('memo.'+d[0]+'.fl','','alt')}</label></div><div class="tl2"><label class="tl"><span>Time</span>${KP('memo.'+d[0]+'.tm','','tm')}</label><label class="tl"><span>Fuel</span>${KP('memo.'+d[0]+'.fu','','fu')}</label></div></details>${[['k','K-file'],['n','NOTAM'],['f','FLEET NOTICE']].map(f=>TD(d[0],f)).join('')}</div></section>`).join('')}</div>`},
 alt(){const all=[];['west','east'].forEach(k=>MD[k].forEach(([m,ft])=>all.push([k,m,ft])));all.sort((a,b)=>b[1]-a[1]);
 const ar=(k,m,ft,t,tg)=>`<button class="ar${tg?' mgr':''}${AK===k?' on':''}" data-a="pk" data-k="${k}" data-m="${m}" data-f="${ft}" data-t="${t}">${tg?`<span class="tg ${t.toLowerCase()}">${t}</span>`:''}<span>${fm(m)} m</span><span>${fm(ft)} ft</span></button>`;
 const ac=(ti,su,k,t)=>`<div class="card ac2">${ti?`<h2>${ti}<small>${su}</small></h2>`:''}<div>${MD[k].map(([m,ft])=>ar(k+m,m,ft,t,0)).join('')}</div></div>`;
@@ -177,7 +179,7 @@ const where=()=>{if(!AUTH)return {s:'land'};const q=decodeURIComponent(location.
  if(q[0]==='r'&&/^[A-Z]{3}-[A-Z]{3}$/.test(q[1]||''))return {s:'r',k:q[1],t:V[q[2]]?q[2]:'info'};
  if(q[0]==='dep'&&/^[A-Z]{3}$/.test(q[1]||''))return {s:'dep',c:q[1]};
  return {s:q[0]==='prep'||q[0]==='pack'?q[0]:'home'}};
-const hdr=()=>{const w=where();$('#hf').innerHTML=w.s==='r'&&S?HF():'';$('#ttl').textContent=w.s==='r'?w.k.replace('-',' → '):w.s==='dep'?w.c+' '+apN(w.c):w.s==='prep'?'도착공항 선택':w.s==='pack'?'준비물':'비행준비'};
+const hdr=()=>{const w=where();$('#hf').innerHTML=w.s==='r'&&S?HF():'';$('#ttl').textContent=w.s==='r'?w.k.split('-').map(c=>ic(c)||c).join(' → '):w.s==='dep'?w.c+' '+apN(w.c):w.s==='prep'?'도착공항 선택':w.s==='pack'?'준비물':'비행준비'};
 const go=top=>{const w=where();closeKp();closePl();
  if(w.s==='r'){if(cur!==w.k){commit();loadR(w.k);ex=-1;if(routes().includes(w.k)){stamp('o/'+w.k,1);keep();syncSoon()}}tab=w.t}
  else if(cur){commit();cur=null;S=null}
@@ -185,7 +187,7 @@ const go=top=>{const w=where();closeKp();closePl();
  if(w.s==='r'&&tab==='rev')revCap();
  document.body.dataset.s=w.s;$('#v').dataset.t=w.s==='r'?tab:w.s;
  $('#v').innerHTML=w.s==='r'?V[tab]():P[w.s](w.c);hdr();
- $('#bk').hidden=w.s==='home'||w.s==='land';$('#wm').hidden=!$('#bk').hidden;
+ $('#bk').hidden=w.s==='home'||w.s==='land';$('#wm').hidden=!$('#bk').hidden;$('#hm').hidden=$('#bk').hidden;
  document.querySelectorAll('#nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  document.querySelectorAll('textarea.tt,#v textarea').forEach(fit);document.querySelectorAll('[data-fw]').forEach(fitW);if(w.s==='r'&&tab==='rev')search('');if(top)scrollTo(0,0)};
 /* 기장님(Duty C) 성함·사번을 오늘 이 노선 후기의 빈칸에 채운다 */
@@ -213,6 +215,10 @@ document.addEventListener('click',e=>{
  else if(a==='ck'){const v=gp(b.dataset.p)!==true;sp(b.dataset.p,v);b.parentNode.classList.toggle('done',v);sv();const g=b.closest('.pg');if(g)$('#pc'+g.dataset.pg).innerHTML=cnt(PACK.g[+g.dataset.pg].items)}
  else if(a==='addfr'){S.frq[b.dataset.d].push({n:'',k:'',ko:'',fs:[{f:''}]});sv();go()}
  else if(a==='pk'){const k=b.dataset.k,same=AK===k;document.querySelectorAll('.ar.on').forEach(e=>e.classList.remove('on'));if(same){AK=null;AV='행을 눌러 선택'}else{AK=k;document.querySelectorAll('.ar[data-k="'+k+'"]').forEach(e=>e.classList.add('on'));const t=b.dataset.t;AV=fm(+b.dataset.m)+' m = '+fm(+b.dataset.f)+' ft'+(t?' · '+(t==='W'?'WEST':'EAST'):'')}$('#aselv').textContent=AV}
+ else if(a==='fold'){S.mo=S.mo||{};S.mo[b.dataset.k]=folded(b.dataset.k);sv();go()}
+ else if(a==='imp')impOpen('s',b.dataset.x);
+ else if(a==='impm')impOpen('m',b.dataset.x);
+ else if(a==='rvf')revFrq();
  else if(a==='rf'){RF=+b.dataset.v;go()}
  else if(a==='srt'){CFG.sort=b.dataset.v;AR='';sv();go()}
  else if(a==='reg'){AR=b.dataset.v;go()}
@@ -329,6 +335,74 @@ document.addEventListener('click',e=>{
  if(!pl.hidden&&!e.target.closest('#pl'))closePl();
 });
 document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset&&t.dataset.pick)t.readOnly=true});
+/* ===== 접기, 불러오기, 역순, PDF 하이라이트 ===== */
+const folded=k=>(S.mo||{})[k]===false;
+const blankRow=r=>!Object.keys(r).some(k=>k!=='on'&&(Array.isArray(r[k])?r[k].some(q=>q&&q.f):String(r[k]||'').trim()));
+/* 아래에서 올라오는 창. acts=[[글자,실행,모양]] */
+const sh=$('#sh');let shA=[];
+const openSh=(t,sub,html,acts)=>{closeKp();shA=acts||[];sh.innerHTML=`<div class="dmb" role="dialog" aria-modal="true" aria-label="${esc(t)}"><b>${esc(t)}</b>${sub?`<p class="mu">${esc(sub)}</p>`:''}<div class="shb">${html||''}</div><div class="sha">${shA.map((a,i)=>`<button class="big2 ${a[2]||''}" data-sh="${i}">${esc(a[0])}</button>`).join('')}<button class="big2 no" data-sh="x">취소</button></div></div>`;sh.hidden=false};
+const closeSh=()=>{sh.hidden=true;sh.innerHTML='';pdfJob++};
+sh.addEventListener('click',e=>{if(e.target===sh){closeSh();return}
+ const a=e.target.closest('[data-all]');if(a){const c=[...sh.querySelectorAll('.cki input')],on=c.some(x=>!x.checked);c.forEach(x=>{x.checked=on});return}
+ const b=e.target.closest('[data-sh]');if(!b)return;const i=b.dataset.sh;if(i==='x'){closeSh();return}const f=shA[+i][1];f()});
+const checks=l=>`<button class="lnk" data-all="1">모두 선택 / 해제</button><div class="ckb">${l.map((r,i)=>`<label class="cki"><input type="checkbox" data-n="${i}" checked><span>${r.h?`<small>${esc(r.h)}</small>`:''}${esc(r.t)}</span></label>`).join('')}</div>`;
+const picked=()=>[...sh.querySelectorAll('.cki input:checked')].map(x=>+x.dataset.n);
+/* 다른 노선의 셋업을 골라 아래에 추가. 지금 있는 셋업은 그대로 둔다 */
+const setupOf=(k,x)=>{const f=val('r/'+k+'/info')||{},q=f[x]||{},l=[];[['dep','DEP',['rwy','sid','alt','cg','fix']],['arr','ARR',['rwy','ty','arr','tx']]].forEach(([g,n,F])=>(q[g]||[]).forEach(r=>{if(!blankRow(r))l.push({g,h:n,t:F.map(f=>r[f]).filter(Boolean).join(' · '),r:Object.fromEntries(F.map(f=>[f,r[f]||'']))})}));return l};
+/* 다른 노선의 메모(K-file, NOTAM, FLEET NOTICE). 그날그날 다른 비행 숫자는 가져오지 않는다 */
+const memoOf=(k,x)=>{const m=(val('r/'+k+'/memo')||{})[x]||{},l=[];[['k','K-file'],['n','NOTAM'],['f','FLEET NOTICE']].forEach(([g,n])=>(Array.isArray(m[g])?m[g]:[]).forEach(r=>{const t=String(r.t||'').trim();if(t)l.push({g,h:n,t})}));return l};
+const IMP={s:{n:'셋업',of:setupOf,add:(x,p)=>{['dep','arr'].forEach(g=>{const add=p.filter(q=>q.g===g).map(q=>q.r);if(!add.length)return;const a=S.info[x][g];if(a.length===1&&blankRow(a[0]))a.length=0;a.push(...jc(add))});return p.length}},
+ m:{n:'메모',of:memoOf,add:(x,p)=>{let n=0;p.forEach(q=>{const a=S.memo[x][q.g];if(a.some(r=>String(r.t||'').trim()===q.t))return;a.push({t:q.t,c:false});n++});return n}}};
+const impOpen=(kd,x)=>{commit();const K=IMP[kd],l=routes().filter(k=>k!==cur&&(K.of(k,'o').length||K.of(k,'i').length)),n=(x==='o'?'Outbound ':'Inbound ')+K.n;
+ if(!l.length){openSh(n+' 불러오기',K.n+' 내용을 저장해 둔 다른 노선이 아직 없어요.','');return}
+ openSh(n+' 불러오기','어느 노선에서 가져올까요?',l.map(k=>`<button class="rr" data-imp="${k}"><b>${esc(k.replace('-',' → '))}</b><span>${esc(apN(k.slice(4))||ic(k.slice(4)))}<small>Outbound ${K.of(k,'o').length} · Inbound ${K.of(k,'i').length}</small></span>${CHV}</button>`).join(''));
+ sh.querySelectorAll('[data-imp]').forEach(b=>{b.onclick=()=>impPick(kd,x,b.dataset.imp,K.of(b.dataset.imp,x).length?x:(x==='o'?'i':'o'))})};
+const impPick=(kd,x,k,from)=>{const K=IMP[kd],l=K.of(k,from),n=x==='o'?'Outbound ':'Inbound ';
+ openSh(k.replace('-',' → ')+' '+K.n,n+K.n+' 아래에 추가돼요. 지금 있는 내용은 그대로 있어요.',`<div class="seg">${dirs.map(d=>`<button data-from="${d[0]}"${d[0]===from?' aria-pressed="true"':''}>${d[1]} ${K.of(k,d[0]).length}</button>`).join('')}</div>${l.length?checks(l):'<p class="mu">저장된 내용이 없어요.</p>'}`,l.length?[['선택한 '+K.n+' 추가',()=>{const p=picked().map(i=>l[i]);if(!p.length)return;const f0=(kd==='s'?'x':'m')+x,had=folded(f0);const back=JSON.stringify(S),y=scrollY,rk=cur,c=K.add(x,p);closeSh();if(!c){toast('이미 모두 있는 내용이에요','',null,4000);return}if(had)S.mo[f0]=true;sv();go();
+  toast(c+'개를 추가했어요','되돌리기',()=>{if(cur!==rk)return;S=JSON.parse(back);REV=S.rev;sv();go();scrollTo(0,y)},6000)}]]:[]);
+ sh.querySelectorAll('[data-from]').forEach(b=>{b.onclick=()=>impPick(kd,x,k,b.dataset.from)})};
+/* 갈 때 교신한 순서를 뒤집어 Inbound로 */
+const revFrq=()=>{const src=S.frq.o.filter(r=>!blankRow(r)),old=S.frq.i.filter(r=>!blankRow(r));
+ if(!src.length){openSh('역순 불러오기','Outbound에 적어 둔 주파수가 없어요.','');return}
+ const out=jc(src).reverse().map(r=>{const fs=r.fs.filter(q=>q.f).reverse();return {...r,fs:fs.length?fs:[{f:''}]}}),nm=r=>[r.n,r.k==='기타'?r.ko:r.k].filter(Boolean).join(' ');
+ const put=keep=>{const u=snap(keep?'아래에 추가했어요':'역순으로 불러왔어요');S.frq.i=(keep?old:[]).concat(out);if((S.mo||{}).qi===false)S.mo.qi=true;closeSh();sv();go();u()};
+ openSh('Outbound 주파수를 역순으로 불러올까요?',old.length?`Inbound에 이미 ${old.length}개가 있어요. 어떻게 할지 골라 주세요.`:'이 순서로 Inbound에 들어가요.',`<ol class="rvl">${out.map(r=>`<li><b>${esc(nm(r)||'이름 없음')}</b><span>${esc(r.fs.map(q=>q.f).filter(Boolean).join(' · ')||'–')}</span></li>`).join('')}</ol><p class="mu">이름과 주파수는 갈 때 것 그대로예요. DEP, APPR처럼 올 때 달라지는 곳은 불러온 뒤 고쳐 주세요.</p>`,
+ old.length?[['기존 것은 두고 아래에 추가',()=>put(1)],['기존 '+old.length+'개를 지우고 바꾸기',()=>put(0),'dg']]:[['불러오기',()=>put(0)]])};
+/* PDF의 하이라이트 읽기. 파일은 이 기기 안에서만 읽고 저장하거나 보내지 않는다 */
+let pdfJob=0,pdfP=null;
+const pdfLib=()=>pdfP||(pdfP=import('./pdf.min.js').then(m=>{m.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.min.js',document.baseURI).href;return m}).catch(e=>{pdfP=null;throw e}));
+const mcx=document.createElement('canvas').getContext('2d');
+/* 쪽의 글자를 낱말 단위 상자로 */
+const words=(L,tc,vp)=>{const W=[];tc.items.forEach(it=>{const s=it.str;if(!s||!s.trim())return;const m=L.Util.transform(vp.transform,it.transform),z=Math.hypot(m[2],m[3])||10;if(Math.abs(m[1])>Math.abs(m[0]))return;
+ mcx.font=z+'px sans-serif';const full=mcx.measureText(s).width||1,k=it.width*vp.scale/full;const re=/\S+/g;let q;while((q=re.exec(s))){const a=mcx.measureText(s.slice(0,q.index)).width*k,cs=[...q[0]];let x=m[4]+a;const ch=cs.map(c=>{const w=mcx.measureText(c).width*k,o={c,x,w};x+=w;return o});W.push({s:q[0],x:m[4]+a,x2:x,y:m[5],z,ch})}});return W};
+const joinW=l=>{const R=[];l.slice().sort((a,b)=>Math.abs(a.y-b.y)>Math.min(a.z,b.z)*.5?a.y-b.y:a.x-b.x).forEach(w=>{const p=R[R.length-1];R.push({...w,sp:p&&!(Math.abs(p.y-w.y)<w.z*.5&&w.x-p.x2<w.z*.12)})});return R.map(w=>(w.sp?' ':'')+w.s).join('').trim()};
+const inBox=(W,b)=>W.map(w=>{const cy=w.y-w.z*.32;if(cy<b[1]||cy>b[3])return null;const ov=Math.min(w.x2,b[2])-Math.max(w.x,b[0]);if(ov<=0)return null;if(ov>=(w.x2-w.x)*.5)return w;if(ov<w.z*.8)return null;const c=w.ch.filter(q=>q.x+q.w/2>=b[0]&&q.x+q.w/2<=b[2]);return c.length?{...w,s:c.map(q=>q.c).join(''),x:c[0].x,x2:c[c.length-1].x+c[c.length-1].w}:null}).filter(Boolean);
+const boxes=(a,vp)=>{const Q=a.quadPoints,o=[],B=p=>{const xs=[],ys=[];for(let i=0;i<p.length;i+=2){const v=vp.convertToViewportPoint(p[i],p[i+1]);xs.push(v[0]);ys.push(v[1])}return [Math.min(...xs)-1,Math.min(...ys)-1,Math.max(...xs)+1,Math.max(...ys)+1]};
+ if(Q&&Q.length){const f=typeof Q[0]==='number'?Array.from(Q):Q.flat().flatMap(p=>[p.x,p.y]);for(let i=0;i+7<f.length;i+=8)o.push(B(f.slice(i,i+8)))}else if(a.rect)o.push(B([a.rect[0],a.rect[1],a.rect[2],a.rect[3]]));return o};
+/* 그려 넣은 형광펜(펜 필기, 내보내기로 합쳐진 것): 글자 뒤 바탕색으로 찾는다 */
+const byColor=async(pg,W)=>{const vp=pg.getViewport({scale:1.5}),c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);const g=c.getContext('2d',{willReadFrequently:true});await pg.render({canvasContext:g,viewport:vp}).promise;const D=g.getImageData(0,0,c.width,c.height).data,r=1.5;
+ const hit=W.filter(w=>{let n=0,k=0;const y0=Math.max(0,Math.round((w.y-w.z*.8)*r)),y1=Math.min(c.height-1,Math.round((w.y+w.z*.1)*r)),x0=Math.max(0,Math.round(w.x*r)),x1=Math.min(c.width-1,Math.round(w.x2*r));for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=(y*c.width+x)*4,M=Math.max(D[i],D[i+1],D[i+2]),m=Math.min(D[i],D[i+1],D[i+2]);n++;if(M>150&&(M-m)/M>.2)k++}return n&&k/n>.42});c.width=c.height=0;
+ const lines=[];hit.sort((a,b)=>Math.abs(a.y-b.y)>Math.min(a.z,b.z)*.5?a.y-b.y:a.x-b.x).forEach(w=>{const l=lines[lines.length-1],p=l&&l[l.length-1];if(p&&Math.abs(p.y-w.y)<w.z*.5&&w.x-p.x2<w.z*2.5)l.push(w);else lines.push([w])});
+ const out=[];lines.forEach(l=>{const p=out[out.length-1],a=l[0],b=p&&p[p.length-1];const right=b&&!W.some(w=>Math.abs(w.y-b.y)<w.z*.5&&w.x>b.x2+1),left=!W.some(w=>Math.abs(w.y-a.y)<w.z*.5&&w.x2<a.x-1);if(b&&right&&left&&a.y-b.y<a.z*1.9&&!/^([-•·▶※*○●■□◦]|\(?\d+[.)]|[가-하A-Za-z][.)])/.test(a.s))p.push(...l);else out.push(l)});return out.map(joinW)};
+const readPdf=async(buf,tell)=>{const L=await pdfLib(),K=await import('./pdf.cmaps.js').then(m=>m.default,()=>({}));
+ class CM{async fetch({name}){const b=K[name];if(!b)throw new Error('cmap '+name);const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return {cMapData:u,isCompressed:true}}}
+ const task=L.getDocument({data:buf,isEvalSupported:false,useWorkerFetch:false,cMapPacked:true,CMapReaderFactory:CM,verbosity:0}),doc=await task.promise,out=[];let drawn=false,text=0;
+ try{for(let n=1;n<=doc.numPages;n++){if(tell(n,doc.numPages))return null;const pg=await doc.getPage(n),vp=pg.getViewport({scale:1}),as=await pg.getAnnotations();if(as.some(a=>/^(Ink|Stamp|Polygon|Square)$/.test(a.subtype)))drawn=true;const hl=as.filter(a=>a.subtype==='Highlight');const W=words(L,await pg.getTextContent(),vp);text+=W.length;
+   const l=hl.map(a=>{const w=[];boxes(a,vp).forEach(b=>inBox(W,b).forEach(q=>{if(!w.some(o=>o.x===q.x&&o.y===q.y))w.push(q)}));return {p:n,y:w.length?w[0].y:0,t:joinW(w)}}).filter(r=>r.t).sort((a,b)=>a.y-b.y);out.push(...l);pg.cleanup()}
+  if(!out.length||drawn)for(let n=1;n<=doc.numPages;n++){if(tell(n,doc.numPages,1))return null;const pg=await doc.getPage(n),W=words(L,await pg.getTextContent(),pg.getViewport({scale:1}));if(W.length)(await byColor(pg,W)).forEach(t=>{if(!out.some(o=>o.p===n&&(o.t.includes(t)||t.includes(o.t))))out.push({p:n,t})});pg.cleanup()}
+ }finally{task.destroy()}
+ const seen={};return {text,list:out.sort((a,b)=>a.p-b.p).filter(r=>{const k=r.t.replace(/\s+/g,'');if(!/[0-9A-Za-z가-힣]/.test(k)||seen[k])return false;seen[k]=1;return true})}};
+const kPdf=async(file,x)=>{const n=x==='o'?'Outbound':'Inbound',rk=cur;openSh('PDF 읽는 중',file.name,'<p class="mu" id="pdm">준비하는 중…</p>');const job=pdfJob;
+ try{const r=await readPdf(new Uint8Array(await file.arrayBuffer()),(i,t,c)=>{const e=$('#pdm');if(e)e.textContent=(c?'형광펜 색 찾는 중 ':'')+i+' / '+t+'쪽';return job!==pdfJob});if(!r||job!==pdfJob||cur!==rk)return;
+  if(!r.list.length){openSh('하이라이트를 찾지 못했어요',r.text?'글자는 읽었지만 하이라이트한 부분이 없었어요. 하이라이트를 저장한 파일이 맞는지 확인해 주세요.':'글자가 아니라 사진으로 된 PDF라 내용을 읽을 수 없어요.','');return}
+  const have=S.memo[x].k.map(q=>String(q.t).replace(/\s+/g,'')),l=r.list.map(q=>({h:q.p+'쪽',t:q.t})),nw=l.filter(q=>!have.includes(q.t.replace(/\s+/g,'')));
+  if(!nw.length){openSh('새로 추가할 내용이 없어요','하이라이트 '+l.length+'개가 모두 K-file에 이미 있어요.','');return}
+  openSh('하이라이트 '+nw.length+'개를 찾았어요',n+' K-file 아래에 추가돼요. 지금 있는 메모는 그대로 있어요.',checks(nw),[['선택한 내용 추가',()=>{const p=picked();if(!p.length)return;const u=snap('K-file에 '+p.length+'개를 추가했어요');p.forEach(i=>S.memo[x].k.push({t:nw[i].t,c:false}));closeSh();sv();go();u()}]])}
+ catch(e){if(job!==pdfJob)return;openSh('PDF를 열지 못했어요',e&&e.name==='PasswordException'?'암호가 걸린 PDF예요. 암호를 푼 파일로 다시 시도해 주세요.':'파일이 손상됐거나 읽기 도구를 불러오지 못했어요. 인터넷이 될 때 다시 시도해 주세요.','')}};
+document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.pdf)return;const f=t.files[0],x=t.dataset.pdf;t.value='';if(f)kPdf(f,x)});
+/* 옆으로 밀 때 페이지가 따라 움직이지 않게 (슬라이드 오버) */
+let tsw=null;document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('.sw>:not(.dl)');tsw=t&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,h:0}:null},{passive:true});
+document.addEventListener('touchmove',e=>{if(!tsw)return;if(!tsw.h){const dx=Math.abs(e.touches[0].clientX-tsw.x),dy=Math.abs(e.touches[0].clientY-tsw.y);if(dx<4&&dy<4)return;if(dx<=dy){tsw=null;return}tsw.h=1}if(e.cancelable)e.preventDefault()},{passive:false});
 /* ===== Google 로그인과 드라이브 =====
    권한은 drive.file 하나: 이 앱이 만든 파일만 읽고 쓸 수 있고, 드라이브의 다른 파일은 볼 수 없다. */
 const SCOPE='https://www.googleapis.com/auth/drive.file',API='https://www.googleapis.com/drive/v3/',UP='https://www.googleapis.com/upload/drive/v3/files',FNAME='비행준비 데이터.json';

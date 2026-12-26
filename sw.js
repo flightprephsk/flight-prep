@@ -1,6 +1,6 @@
 /* 비행준비 오프라인 캐시. 내 드라이브 데이터는 여기 저장하지 않는다. */
-const VERSION='fp-v8';
-const CORE=['./','./index.html','./style.css','./app.js','./config.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const VERSION='fp-v10';
+const CORE=['./','./index.html','./style.css','./app.js','./config.js','./pdf.min.js','./pdf.worker.min.js','./pdf.cmaps.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k.indexOf('fp-')===0).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const saved=r=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('./index.html'):Response.error()));
