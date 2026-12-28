@@ -182,7 +182,12 @@ const where=()=>{if(!AUTH)return {s:'land'};const q=decodeURIComponent(location.
  if(q[0]==='dep'&&/^[A-Z]{3}$/.test(q[1]||''))return {s:'dep',c:q[1]};
  return {s:['prep','pack','desk','trash'].includes(q[0])?q[0]:'home'}};
 const hdr=()=>{const w=where();$('#hf').innerHTML=w.s==='r'&&S?HF():'';$('#ttl').textContent=w.s==='r'?w.k.split('-').map(c=>ic(c)||c).join(' → '):w.s==='dep'?w.c+' '+apN(w.c):w.s==='prep'?'도착공항 선택':w.s==='pack'?'준비물':w.s==='desk'?'스케줄 · 회사정보':w.s==='trash'?'되살리기함':'비행준비'};
-const go=top=>{const w=where();closeKp();closePl();
+/* 같은 화면을 다시 그릴 때 보던 자리를 지킨다. 아이패드는 내용을 바꾸거나 키보드가 닫힐 때 맨 위로 튀어서,
+   그리는 동안 높이를 붙잡고 잠깐 뒤까지 확인한다. 그 사이 손을 대거나 글을 쓰기 시작하면 멈춘다. */
+let scK='',scN=0;['touchstart','pointerdown','wheel','keydown'].forEach(t=>addEventListener(t,()=>{scN++},{capture:true,passive:true}));
+const hold=y=>{const v=$('#v'),n=++scN;scrollTo(0,y);queueMicrotask(()=>{v.style.minHeight='';if(n!==scN)return;const t=scrollY;
+ [0,60,160,320,520,800].forEach(d=>setTimeout(()=>{const a=document.activeElement;if(n!==scN)return;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){const r=a.getBoundingClientRect(),h=(window.visualViewport||{}).height||innerHeight;if(r.bottom<60||r.top>h)a.scrollIntoView({block:'center'});return}if(Math.abs(scrollY-t)>2)scrollTo(0,t)},d))})};
+const go=top=>{const w=where(),y0=scrollY,sk=JSON.stringify(w)+(w.s==='desk'?DT:''),same=!top&&sk===scK;scK=sk;if(same)$('#v').style.minHeight=$('#v').offsetHeight+'px';else{scN++;$('#v').style.minHeight=''}closeKp();closePl();
  if(w.s==='r'){if(cur!==w.k){commit();loadR(w.k);ex=-1;if(routes().includes(w.k)){stamp('o/'+w.k,1);keep();syncSoon()}}tab=w.t}
  else if(cur){commit();cur=null;S=null}
  if(w.s!=='prep'&&w.s!=='dep')AQ='';if(w.s!=='prep'){AD=false;NQ=''}
@@ -191,7 +196,7 @@ const go=top=>{const w=where();closeKp();closePl();
  $('#v').innerHTML=w.s==='r'?V[tab]():P[w.s](w.c);hdr();
  $('#bk').hidden=w.s==='home'||w.s==='land';$('#wm').hidden=!$('#bk').hidden;$('#hm').hidden=$('#bk').hidden;
  document.querySelectorAll('#nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- document.querySelectorAll('textarea.tt,#v textarea').forEach(fit);document.querySelectorAll('[data-fw]').forEach(fitW);if(w.s==='r'&&tab==='rev')search('');imgs();if(top)scrollTo(0,0)};
+ document.querySelectorAll('textarea.tt,#v textarea').forEach(fit);document.querySelectorAll('[data-fw]').forEach(fitW);if(w.s==='r'&&tab==='rev')search('');imgs();if(top)scrollTo(0,0);else if(same)hold(y0)};
 /* 기장님(Duty C) 성함·사번을 오늘 이 노선 후기의 빈칸에 채운다 */
 const cap=()=>{const x=S.info.cr.find(x=>String(x.d||'').trim().toUpperCase()==='C')||{};return {c:x.n||'',e:x.e||''}};
 const today=()=>new Date().toLocaleDateString('sv');
