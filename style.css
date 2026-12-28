@@ -573,3 +573,11 @@ label.tl:focus-within{box-shadow:inset 0 0 0 2px var(--navy)}label.tl input:focu
 @container (max-width:310px){.sw.fq .row.fr.f2.f2{grid-template-columns:repeat(4,minmax(0,1fr)) 22px;padding-left:10px}.f2.f2.f2 .fc input{font-size:13px;padding-left:max(2px,calc(50% - 28.5px))}.f2.f2 .fh{grid-template-columns:minmax(0,1fr) 42px}}
 .mc i.dh{font-size:10px;letter-spacing:-.03em}
 #iq{margin:0 0 4px}#il{min-height:220px}#sh .lnk#ibk{display:block;margin:14px auto 0}
+
+/* 회사정보 이미지 */
+.adr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.adr .add{width:100%;margin:0}
+.ims{display:grid;gap:8px;margin:4px -8px 8px}.imb{display:block;width:100%;padding:0;border:0;background:var(--bg);border-radius:10px;overflow:hidden}.imb img{display:block;width:100%;height:auto}.imn{display:block;padding:14px;font-size:14px;color:var(--mu)}
+.cis{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:10px 0 4px}.cit{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--bg);display:grid;place-items:center;font-size:13px;color:var(--mu)}.cit img{width:100%;height:100%;object-fit:cover}.cit button{position:absolute;top:0;right:0;width:36px;height:36px;border:0;background:rgba(0,20,60,.72);color:#fff;font-size:20px;border-radius:0 10px 0 12px}
+.cia{aspect-ratio:1;border:1.5px dashed var(--fb);border-radius:10px;background:none;color:var(--navy);font-size:24px;font-weight:700;display:grid;place-content:center;justify-items:center;line-height:1.1}.cia small{font-size:13px}
+#iv{position:fixed;inset:0;z-index:99;background:#05080f;display:grid;place-items:center;overflow:hidden;touch-action:none}#iv[hidden]{display:none}#iv img{max-width:100vw;max-height:100dvh;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#iv button,.ivc{position:absolute;border:0;border-radius:999px;background:rgba(40,52,78,.85);color:#fff;font-weight:700}#iv button{width:46px;height:46px;font-size:26px;line-height:1}#iv .ivx{top:calc(12px + env(safe-area-inset-top));right:12px}#iv .ivp{left:10px;top:calc(50% - 23px)}#iv .ivn{right:10px;top:calc(50% - 23px)}.ivc{bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:6px 14px;font-size:14px}

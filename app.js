@@ -167,7 +167,7 @@ ${window.FP_PREVIEW?`<button class="big" data-a="local">이 기기에서 먼저 
 :cid?`<button class="big" id="lg" data-a="login">${known?'Google 계정으로 계속하기':'Google 계정으로 로그인'}</button>${known?`<p class="who">${esc(known.email)}</p><button class="lnk" data-a="cached">인터넷이 안 될 때: 이 기기에 저장된 내용 열기</button>`:''}`:'<p class="who">아직 로그인 설정이 끝나지 않았어요.</p>'}
 <p class="lmsg" id="lmsg" role="status">${esc(LMSG)}</p></div>`},
 home(){const r=routes();return `<div class="hm"><button class="hc a" data-go="prep">${TKO}<b>비행 준비</b><span>${r.length?'저장된 노선 '+r.length+'개':'공항을 골라 시작'}</span></button><button class="hc b" data-go="pack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2zm0 4h6V5H9zm2 9.2l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4z"/></svg><b>준비물</b><span>${PACK.g.map(g=>esc(g.n.replace(' 준비물',''))+' '+g.items.filter(x=>x.c).length+'/'+g.items.length).join('<br>')}</span></button><button class="hc c" data-go="desk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm-2 8v9h14v-9zm2 2h4v4H7z"/></svg><b>스케줄 · 회사정보</b><span>${(q=>q?`다음 비행 ${+q.ds.slice(5,7)}/${+q.ds.slice(8)} ${esc(q.f.c)}${q.f.b?' '+esc(q.f.a)+'-'+esc(q.f.b):''}`:'식권 · 리무진 · 교통비')(nextDuty())}</span></button></div>${r.length?`<h3 class="gh">최근 노선</h3>${r.slice(0,6).map(rrow).join('')}`:''}${trList().length?`<button class="lnk trl" data-go="trash">되살리기함 ${trList().length}</button>`:''}`},
-desk(){return `<div class="seg"><button data-a="dt" data-v="sch"${DT==='sch'?' aria-pressed="true"':''}>스케줄</button><button data-a="dt" data-v="info"${DT==='info'?' aria-pressed="true"':''}>회사정보</button></div>${DT==='sch'?schView():deskCards().map(c=>`<details class="card dk" data-dk="${esc(c.id)}"${DO_[c.id]?' open':''}><summary><b>${esc(c.t)}</b></summary>${cardHtml(c.b)}<button class="lnk" data-a="edc" data-id="${esc(c.id)}">고치기</button></details>`).join('')+(deskCards().length?'':'<p class="mu ct">식권 가격, 리무진 시간표, 교통비 기준처럼 자주 찾는 정보를 넣어 두세요.</p>')+'<button class="add" data-a="edc">+ 정보 추가</button>'}`},
+desk(){return `<div class="seg"><button data-a="dt" data-v="sch"${DT==='sch'?' aria-pressed="true"':''}>스케줄</button><button data-a="dt" data-v="info"${DT==='info'?' aria-pressed="true"':''}>회사정보</button></div>${DT==='sch'?schView():deskCards().map(c=>`<details class="card dk" data-dk="${esc(c.id)}"${DO_[c.id]?' open':''}><summary><b>${esc(c.t)}</b></summary>${imgsOf(c)}${cardHtml(c.b)}<button class="lnk" data-a="edc" data-id="${esc(c.id)}">고치기</button></details>`).join('')+(deskCards().length?'':'<p class="mu ct">식권 가격, 리무진 시간표처럼 자주 찾는 정보를 사진 그대로 넣어 두세요.</p>')+'<div class="adr"><button class="add" data-a="imadd">+ 이미지 올리기</button><button class="add" data-a="edc">+ 글로 적기</button></div>'}`},
 trash(){const l=trList();return `<p class="mu">지운 후기, 노선, 회사정보가 여기에 남아 있어요. 직접 없애기 전에는 사라지지 않아요.</p>${l.map(t=>`<div class="card trc"><small>${({v:'후기',r:'노선',d:'회사정보'})[t.k]} · ${new Date(t.at).toLocaleDateString('ko-KR',{month:'long',day:'numeric'})}에 지움</small><b>${esc(t.n)}</b>${t.k==='v'&&t.d.t?`<p>${esc(t.d.t)}</p>`:''}<div class="trb"><button class="add" data-a="tres" data-id="${esc(t.id)}">되살리기</button><button class="lnk" data-a="tdel" data-id="${esc(t.id)}">영구 삭제</button></div></div>`).join('')||'<p class="mu ct">비어 있어요</p>'}`},
 prep(){const gs=myAp().map(x=>x.g);if(AR&&!gs.includes(AR))AR='';return `<div class="aqr"><input id="aq" type="search" placeholder="내 공항 검색" value="${esc(AQ)}" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="add" data-a="apopen" aria-expanded="${AD}">${AD?'닫기':'+ 공항 추가'}</button></div>
 ${AD?`<div class="card nap"><input id="na" type="search" placeholder="3글자 코드 또는 도시 이름" value="${esc(NQ)}" autocomplete="off" autocapitalize="characters" spellcheck="false"><div id="nal">${naList()}</div></div>`:''}
@@ -191,7 +191,7 @@ const go=top=>{const w=where();closeKp();closePl();
  $('#v').innerHTML=w.s==='r'?V[tab]():P[w.s](w.c);hdr();
  $('#bk').hidden=w.s==='home'||w.s==='land';$('#wm').hidden=!$('#bk').hidden;$('#hm').hidden=$('#bk').hidden;
  document.querySelectorAll('#nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
- document.querySelectorAll('textarea.tt,#v textarea').forEach(fit);document.querySelectorAll('[data-fw]').forEach(fitW);if(w.s==='r'&&tab==='rev')search('');if(top)scrollTo(0,0)};
+ document.querySelectorAll('textarea.tt,#v textarea').forEach(fit);document.querySelectorAll('[data-fw]').forEach(fitW);if(w.s==='r'&&tab==='rev')search('');imgs();if(top)scrollTo(0,0)};
 /* 기장님(Duty C) 성함·사번을 오늘 이 노선 후기의 빈칸에 채운다 */
 const cap=()=>{const x=S.info.cr.find(x=>String(x.d||'').trim().toUpperCase()==='C')||{};return {c:x.n||'',e:x.e||''}};
 const today=()=>new Date().toLocaleDateString('sv');
@@ -223,6 +223,9 @@ document.addEventListener('click',e=>{
  else if(a==='impf')impOpen('f',b.dataset.x);
  else if(a==='schd')editDay(+b.dataset.i);
  else if(a==='schm'){const d=new Date(+SM.slice(0,4),+SM.slice(5)-1+ +b.dataset.v,1);SM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');SD=0;go()}
+ else if(a==='schp')pick(false,l=>schImg(l[0]));
+ else if(a==='imadd')pick(true,l=>editCard('',l));
+ else if(a==='imv')imView(b.dataset.id,+b.dataset.i);
  else if(a==='schs'){SD=+b.dataset.i;go()}
  else if(a==='scv'){lsS('fpsv',b.dataset.v);go()}
  else if(a==='dt'){DT=b.dataset.v;go()}
@@ -443,7 +446,7 @@ const restore=id=>{const t=val('tr/'+id);if(!t)return;
  else{if(cellsOf('r/'+t.d.key+'/').some(q=>!/\/mo$/.test(q))){openSh('지금 같은 노선이 있어요','덮어쓰지 않도록 멈췄어요. 지금 있는 '+t.d.key.replace('-',' → ')+' 노선을 먼저 삭제하면 되살릴 수 있어요.','');return}
   Object.keys(t.d.c).forEach(q=>stamp(q,t.d.c[q]));stamp('o/'+t.d.key,1)}
  stamp('tr/'+id,null);flush();live();go();toast(t.n+' 되살렸어요','',null,4000)};
-const purge=id=>{const t=val('tr/'+id);if(!t)return;openSh('영구적으로 없앨까요?','다시 되살릴 수 없어요.',`<p>${esc(t.n)}</p>`,[['영구 삭제',()=>{closeSh();stamp('tr/'+id,null);flush();go()},'dg']])};
+const purge=id=>{const t=val('tr/'+id);if(!t)return;openSh('영구적으로 없앨까요?','다시 되살릴 수 없어요.',`<p>${esc(t.n)}</p>`,[['영구 삭제',()=>{closeSh();stamp('tr/'+id,null);flush();go();if(t.k==='d')imDrop(t.d.im)},'dg']])};
 const trList=()=>cellsOf('tr/').map(k=>({id:k.slice(3),...val(k)})).sort((a,b)=>b.at-a.at);
 /* 회사정보: 글로 적은 것을 표와 시간표로 보여준다. # 제목, | 표, 시각만 있는 줄은 시간표 */
 const tmin=s=>{const p=s.split(':');return +p[0]*60+ +p[1]};
@@ -459,8 +462,6 @@ const cardHtml=b=>{const L=String(b||'').split('\n');let h='',i=0;const all=[];L
 const deskCards=()=>cellsOf('desk/').map(k=>({id:k.slice(5),...val(k)})).sort((a,b)=>(a.n||0)-(b.n||0));
 let DO_={},DT='sch',SM='',SD=0;
 const schG=()=>{const v=lsG('fpsv');return v?v==='g':innerWidth>=700};
-const editCard=id=>{const c=id?val('desk/'+id):{t:'',b:''},nid=id||'c'+Date.now();
- openSh(id?'정보 고치기':'새 정보 추가','# 은 제목, | 는 표 칸, 시각만 적은 줄은 시간표가 돼요.',`<input id="ct" placeholder="제목 (예: 리무진 6003)" value="${esc(c.t)}"><textarea id="cb" rows="12" placeholder="내용">${esc(c.b)}</textarea>`,[['저장',()=>{const t=$('#ct').value.trim(),b=$('#cb').value;if(!t){$('#ct').focus();return}stamp('desk/'+nid,{...c,id:nid,n:c.n||Date.now(),t,b});DO_[nid]=1;closeSh();flush();go()}]].concat(id?[['이 정보 지우기',()=>{toTrash('d'+id+Date.now(),'d',c.t,{...c,id});stamp('desk/'+id,null);closeSh();flush();go();toast('되살리기함으로 옮겼어요','',null,4000)},'dg']]:[]))};
 /* 스케줄: sch/2027-01 = {d:{5:['KE727 ICN 11:05 - KIX 12:50']}} */
 const SR=/^(\S+)(?:\s+([A-Z]{3})(?:\s+(\d{1,2}:\d{2})\s*-?\s*([A-Z]{3})\s+(\d{1,2}:\d{2}))?)?/;
 const duty=s=>{const m=String(s).trim().toUpperCase().match(SR)||[],c=m[1]||'';return {s,c,a:m[2],t1:m[3],b:m[4],t2:m[5],k:/^KE\d/.test(c)?'fl':/^DH/.test(c)?'dh':c==='LO'?'lo':/^R?DO$|^VAC|^OFF|^AL$/.test(c)?'of':/RESERVE|SBY/.test(c)?'sb':'et'}};
@@ -475,7 +476,7 @@ const schView=()=>{const M=schM(),t=today0();if(!SM)SM=M.includes(t.slice(0,7))?
  const y=+SM.slice(0,4),mo=+SM.slice(5),w0=new Date(y,mo-1,1).getDay(),N=new Date(y,mo,0).getDate(),d=(val('sch/'+SM)||{}).d||{},has=M.includes(SM);
  const G=schG();if(G&&(!SD||SD>N)){SD=t.slice(0,7)===SM?+t.slice(8):1;for(let i=SD;i<=N;i++)if((d[i]||[]).map(duty).some(q=>q.k==='fl')){SD=i;break}}
  const cell=(i,G=schG())=>{const ds=SM+'-'+String(i).padStart(2,'0'),w=(w0+i-1)%7;return `<div class="cday${ds===t?' td0':ds<t?' ps':''}${(d[i]||[]).length?'':' em'}${G&&i===SD?' sel':''}">${G?`<button class="cs" data-a="schs" data-i="${i}" aria-label="${i}일 보기"></button><div class="mw"><b class="w${w}">${i}</b>${mini(d[i]||[])}</div>`:''}<button class="dn w${w}" data-a="schd" data-i="${i}" aria-label="${i}일 고치기"><b>${i}</b><i>${WK[w]}</i></button><div class="dl2">${(d[i]||[]).map(duty).map(q=>{const x=`<b>${esc(q.c)}</b>${q.t1?`<span>${esc(q.a)} ${q.t1}</span><span>${esc(q.b)} ${q.t2}</span>`:q.a?`<span>${esc(q.a)}</span>`:esc(q.s.trim().slice(q.c.length))}`;return q.k==='fl'&&q.b?`<button class="dy fl" data-go="r/${rtOf(q.a,q.b)}/info">${x}</button>`:`<div class="dy ${q.k}">${x}</div>`}).join('')}</div></div>`};
- return `<div class="shd"><button class="mvb" data-a="schm" data-v="-1" aria-label="이전 달">‹</button><b>${y}년 ${mo}월</b><button class="mvb" data-a="schm" data-v="1" aria-label="다음 달">›</button><label class="hb3">이미지 불러오기<input type="file" accept="image/*" id="schf"></label></div><div class="seg scv"><button data-a="scv" data-v="l" aria-pressed="${!G}">목록</button><button data-a="scv" data-v="g" aria-pressed="${G}">달력</button></div>${has?'':'<p class="mu ct">이 달 스케줄이 없어요. 캡처한 이미지를 불러오거나 날짜를 눌러 적어 보세요.</p>'}<div class="cal ${G?'g':'l'}"><div class="cwk">${[...WK].map(c=>`<span>${c}</span>`).join('')}</div>${'<div class="cday bl"></div>'.repeat(w0)}${Array.from({length:N},(_,i)=>cell(i+1,G)).join('')}</div>${G?`<div class="cal l sdp">${cell(SD,false)}</div>`:''}<p class="mu ct">파란 비행을 누르면 그 노선 페이지가 열려요</p>`};
+ return `<div class="shd"><button class="mvb" data-a="schm" data-v="-1" aria-label="이전 달">‹</button><b>${y}년 ${mo}월</b><button class="mvb" data-a="schm" data-v="1" aria-label="다음 달">›</button><button class="hb3" data-a="schp">이미지 불러오기</button></div><div class="seg scv"><button data-a="scv" data-v="l" aria-pressed="${!G}">목록</button><button data-a="scv" data-v="g" aria-pressed="${G}">달력</button></div>${has?'':'<p class="mu ct">이 달 스케줄이 없어요. 캡처한 이미지를 불러오거나 날짜를 눌러 적어 보세요.</p>'}<div class="cal ${G?'g':'l'}"><div class="cwk">${[...WK].map(c=>`<span>${c}</span>`).join('')}</div>${'<div class="cday bl"></div>'.repeat(w0)}${Array.from({length:N},(_,i)=>cell(i+1,G)).join('')}</div>${G?`<div class="cal l sdp">${cell(SD,false)}</div>`:''}<p class="mu ct">파란 비행을 누르면 그 노선 페이지가 열려요</p>`};
 const editDay=i=>{const o=val('sch/'+SM)||{d:{}};openSh(+SM.slice(5)+'월 '+i+'일','한 줄에 하나씩 적어요. 예: KE727 ICN 11:05 - KIX 12:50',`<textarea id="sd" rows="5">${esc((o.d[i]||[]).join('\n'))}</textarea>`,[['저장',()=>{const l=$('#sd').value.split('\n').map(s=>s.trim()).filter(Boolean);if(l.length)o.d[i]=l;else delete o.d[i];stamp('sch/'+SM,o);closeSh();flush();go()}]])};
 /* 달력 캡처 읽기 */
 let ocrW=null;
@@ -516,7 +517,6 @@ const schImg=async f=>{openSh('스케줄 읽는 중',f.name,'<p class="mu" id="p
  const cand=monthsFor(r.col,r.last),all=[];for(let i=-6;i<=7;i++){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+i);all.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}const opt=cand.concat(all.filter(m=>!cand.includes(m)));
  openSh('이대로 저장할까요?','이미지에는 몇 월인지 안 보일 수 있어요. 달을 꼭 확인해 주세요.',`<label class="msel"><span>달</span><select id="sm">${opt.map(m=>`<option value="${m}">${m.slice(0,4)}년 ${+m.slice(5)}월</option>`).join('')}</select></label>${r.odd.length?`<p class="warn3">${r.odd.join(', ')}일은 글자가 흐리거나 잘려서 확인이 필요해요.</p>`:''}<textarea id="st" rows="14">${esc(Object.keys(r.days).map(d=>r.days[d].map(s=>d+'일 '+s).join('\n')).join('\n'))}</textarea>`,[['저장',()=>{const m=$('#sm').value,d={};$('#st').value.split('\n').forEach(l=>{const q=l.match(/^\s*(\d{1,2})일?\s+(.+)$/);if(q&&+q[1]>0&&+q[1]<32)(d[+q[1]]=d[+q[1]]||[]).push(q[2].trim())});const old=val('sch/'+m),put=()=>{stamp('sch/'+m,{d});SM=m;closeSh();flush();go();toast(+m.slice(5)+'월 스케줄을 저장했어요',old?'되돌리기':'',()=>{stamp('sch/'+m,old);flush();go()},7000)};
   if(old)openSh(+m.slice(5)+'월 스케줄이 이미 있어요','새로 읽은 내용으로 바꿀까요?','',[['바꾸기',put,'dg']]);else put()}]])};
-document.addEventListener('change',e=>{if(e.target.id!=='schf')return;const f=e.target.files[0];e.target.value='';if(f)schImg(f)});
 /* 자료 추가: 있는 내용은 그대로 두고 없는 것만 더한다 */
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),pushNew=(a,l,key)=>{const has=new Set(a.map(key));l.forEach(r=>{if(!has.has(key(r))){a.push(jc(r));has.add(key(r))}})};
 const addRoute=(k,p)=>{const b=norm(Object.assign(blank(k),Object.fromEntries(SECS.map(s=>[s,val('r/'+k+'/'+s)]).filter(q=>q[1]!=null)))),q=norm(Object.assign(blank(k),jc(p))),f=b.info,g=q.info,row=r=>{const o={...r};delete o.on;delete o.c;return JSON.stringify(o)};
@@ -537,6 +537,61 @@ document.addEventListener('keydown',e=>{const a=document.activeElement;if(!kt){i
  if(e.key==='Tab'){e.preventDefault();const l=[...document.querySelectorAll('#v [data-kp]')].filter(x=>x.offsetWidth),n=l[l.indexOf(kt)+(e.shiftKey?-1:1)];if(n){n.scrollIntoView({block:'nearest'});openKp(n)}else closeKp();return}
  const al=(KS[kt.dataset.kp]||KS.n).k.split(' ');let k=e.key==='Backspace'?'⌫':/^Key[A-Z]$/.test(e.code)?e.code.slice(3):e.key;if(!al.includes(k)||k==='완료')return;e.preventDefault();kpress(k)});
 setInterval(()=>{if(AUTH&&where().s==='desk'&&DT==='info'&&sh.hidden&&dm.hidden&&!document.hidden)go()},30000);
+/* ===== 회사정보 이미지 =====
+   사진은 줄여서(긴 쪽 2400px, 위치정보 제거) 이 기기(IndexedDB)와 내 드라이브에 따로 저장하고,
+   카드에는 사진 번호만 적는다. im:[{i:번호,w,h}] */
+const IMU={};let idbP=null,upG=false;
+const imk=id=>skey()+'|'+id;
+const imdb=()=>idbP||(idbP=new Promise((ok,no)=>{const q=indexedDB.open('fp-img',1);q.onupgradeneeded=()=>q.result.createObjectStore('i');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}).catch(()=>{idbP=null;return null}));
+const ix=async(m,f)=>{const d=await imdb();if(!d)return null;return new Promise(ok=>{try{const t=d.transaction('i',m),r=f(t.objectStore('i'));t.oncomplete=()=>ok(r.result===undefined?null:r.result);t.onerror=t.onabort=()=>ok(null)}catch(e){ok(null)}})};
+const imPut=async(id,blob,up)=>{const b=await blob.arrayBuffer();return !!(await ix('readwrite',s=>s.put({b,ty:blob.type,up:up?1:0},imk(id))))};
+const imFind=async id=>{const q=encodeURIComponent(`appProperties has { key='iid' and value='${id}' } and trashed=false`),l=await (await api(API+'files?spaces=drive&pageSize=5&fields=files(id)&q='+q)).json();return (l.files||[]).map(f=>f.id)};
+const imGet=async id=>{const k=imk(id);if(IMU[k])return IMU[k];const r=await ix('readonly',s=>s.get(k));
+ if(r&&r.b)return IMU[k]=URL.createObjectURL(new Blob([r.b],{type:r.ty}));
+ if(!ACC||!tokOk()||!navigator.onLine)return null;const f=(await imFind(id))[0];if(!f)return null;
+ const b=await (await api(API+'files/'+f+'?alt=media')).blob();if(imk(id)!==k)return null;await imPut(id,b,1);return IMU[k]=URL.createObjectURL(b)};
+const imSend=async(id,b)=>{if((await imFind(id)).length)return;const bd='fp'+Math.random().toString(36).slice(2);
+ await api(UP+'?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:new Blob(['--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:'비행준비 사진 '+id+'.jpg',mimeType:'image/jpeg',appProperties:{fp:'img',iid:id}})+'\r\n--'+bd+'\r\nContent-Type: image/jpeg\r\n\r\n',b,'\r\n--'+bd+'--'])})};
+const imWait=async()=>{const p=skey()+'|',R=[];for(const k of (await ix('readonly',s=>s.getAllKeys()))||[]){if(!String(k).startsWith(p))continue;const r=await ix('readonly',s=>s.get(k));if(r&&!r.up)R.push([k.slice(p.length),r])}return R};
+const imUp=async()=>{if(upG||!ACC||!tokOk()||!navigator.onLine)return;upG=true;const who=skey();try{for(const [id,r] of await imWait()){status('busy');await imSend(id,new Blob([r.b],{type:r.ty}));if(skey()!==who)return;await ix('readwrite',s=>s.put({...r,up:1},who+'|'+id))}if(ST==='busy'&&!syncing&&!DB.dirty)status('ok')}
+ catch(e){if(e.st===401){setTok(null);status('need')}else status(navigator.onLine&&e.name!=='TypeError'?'err':'off')}finally{upG=false}};
+const imWipe=async p=>{for(const k of (await ix('readonly',s=>s.getAllKeys()))||[])if(String(k).startsWith(p))await ix('readwrite',s=>s.delete(k));Object.keys(IMU).forEach(k=>{if(k.startsWith(p)){URL.revokeObjectURL(IMU[k]);delete IMU[k]}})};
+/* 영구 삭제: 다른 카드나 되살리기함에서 쓰는 사진은 남긴다 */
+const imDrop=async im=>{const used=new Set();cellsOf('desk/').forEach(k=>(val(k).im||[]).forEach(x=>used.add(x.i)));cellsOf('tr/').forEach(k=>{const t=val(k);if(t.k==='d')(t.d.im||[]).forEach(x=>used.add(x.i))});
+ for(const x of im||[]){if(used.has(x.i))continue;await imWipe(imk(x.i));try{if(ACC&&tokOk())for(const f of await imFind(x.i))await api(API+'files/'+f,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'})}catch(e){}}};
+const imTag=x=>`<img data-im="${esc(x.i)}" width="${+x.w||4}" height="${+x.h||3}" alt="올린 이미지"${IMU[imk(x.i)]?` src="${IMU[imk(x.i)]}"`:''}>`;
+const imgsOf=c=>(c.im||[]).length?`<div class="ims">${c.im.map((x,j)=>`<button class="imb" data-a="imv" data-id="${esc(c.id)}" data-i="${j}" aria-label="이미지 크게 보기">${imTag(x)}</button>`).join('')}</div>`:'';
+const imgs=()=>{document.querySelectorAll('img[data-im]:not([src])').forEach(async e=>{if(e.dataset.ld)return;const d=e.closest('details');if(d&&!d.open)return;e.dataset.ld=1;let u=null;try{u=await imGet(e.dataset.im)}catch(x){}delete e.dataset.ld;
+ const n=e.parentNode&&e.parentNode.querySelector('.imn');if(u){e.src=u;if(n)n.remove()}else if(e.parentNode&&!n)e.insertAdjacentHTML('afterend','<span class="imn">아직 불러오지 못했어요. 인터넷과 로그인 상태를 확인해 주세요.</span>')})};
+document.addEventListener('toggle',e=>{if(e.target.open&&e.target.dataset&&e.target.dataset.dk)imgs()},true);
+/* 파일 고르는 창을 띄운 사이 화면이 다시 그려져도 끊기지 않게 화면 밖에서 고른다 */
+const pick=(multi,cb)=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.multiple=multi;f.id='pk';f.style.cssText='position:fixed;left:-999px';const o=$('#pk');if(o)o.remove();document.body.appendChild(f);f.onchange=()=>{const l=[...f.files];f.remove();if(l.length)cb(l)};f.click()};
+const shrink=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),m=new Image();m.onload=()=>{const k=Math.min(1,2400/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(m.naturalWidth*k));c.height=Math.max(1,Math.round(m.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok({b,w:c.width,h:c.height}):no(new Error('blob')),'image/jpeg',.88)};m.onerror=()=>{URL.revokeObjectURL(u);no(new Error('decode'))};m.src=u});
+const editCard=(id,files)=>{const c=id?val('desk/'+id):{t:'',b:''};if(!c)return;const nid=id||'c'+Date.now(),im=(c.im||[]).map(x=>({x})),jobs=[];let busy=false;
+ const draw=()=>{const s=$('#cis');if(!s)return;s.innerHTML=im.map((q,j)=>`<div class="cit">${q.u?`<img src="${q.u}" alt="">`:q.x?imTag(q.x):'<span>준비 중</span>'}<button data-rm="${j}" aria-label="이 이미지 빼기">×</button></div>`).join('')+'<button class="cia" id="cia">+<small>이미지</small></button>';
+  s.querySelectorAll('[data-rm]').forEach(b=>{b.onclick=()=>{im.splice(+b.dataset.rm,1);draw()}});$('#cia').onclick=()=>pick(true,add);imgs()};
+ const add=l=>{l.forEach(f=>{const q={};im.push(q);jobs.push(shrink(f).then(r=>{Object.assign(q,r,{u:URL.createObjectURL(r.b)})},()=>{const j=im.indexOf(q);if(j>=0)im.splice(j,1);const e=$('#cie');if(e)e.textContent='열 수 없는 이미지가 있어 뺐어요: '+f.name}).then(draw))});draw()};
+ const save=async()=>{if(busy)return;busy=true;const bt=sh.querySelector('[data-sh="0"]');bt.textContent='저장 중…';const stop=t=>{busy=false;bt.textContent='저장';if($('#cie'))$('#cie').textContent=t};
+  await Promise.all(jobs);if(!$('#ct'))return;let t=$('#ct').value.trim();const b=$('#cb').value;if(!t&&!im.length){stop('제목을 적어 주세요.');$('#ct').focus();return}
+  if(!t)t='이미지 '+today0().slice(5).replace('-','.');const out=[];
+  for(const q of im){if(q.x){out.push(q.x);continue}if(!q.b)continue;const i=q.i||(q.i=Date.now().toString(36)+Math.random().toString(36).slice(2,8));if(!q.ok){q.ok=await imPut(i,q.b,0);if(!q.ok&&ACC&&tokOk())try{await imSend(i,q.b);q.ok=true}catch(e){}}if(!q.ok){stop('이 기기에 저장 공간이 부족해서 이미지를 저장하지 못했어요.');return}IMU[imk(i)]=q.u;out.push({i,w:q.w,h:q.h})}
+  if(!$('#ct'))return;const now=id?val('desk/'+id)||c:c,gone=(c.im||[]).filter(x=>!out.some(y=>y.i===x.i));
+  if(gone.length)toTrash('d'+nid+Date.now(),'d',(c.t||t)+' · 뺀 이미지',{id:'c'+Date.now()+'x',n:Date.now(),t:(c.t||t)+' · 뺀 이미지',b:'',im:gone});
+  (now.im||[]).forEach(x=>{if(!(c.im||[]).some(y=>y.i===x.i)&&!out.some(y=>y.i===x.i))out.push(x)});
+  stamp('desk/'+nid,{...now,id:nid,n:c.n||Date.now(),t,b,im:out});DO_[nid]=1;closeSh();flush();if(!ACC)imUp();go()};
+ openSh(id?'정보 고치기':'새 정보 추가','',`<input id="ct" placeholder="제목 (예: 리무진 6003)" value="${esc(c.t)}"><div class="cis" id="cis"></div><p class="mu" id="cie" role="status"></p><textarea id="cb" rows="${(c.b||'').trim()?10:3}" placeholder="글로 적을 내용 (없어도 돼요)">${esc(c.b)}</textarea><p class="mu">글은 # 이 제목, | 가 표 칸, 시각만 적은 줄이 시간표가 돼요.</p>`,[['저장',save]].concat(id?[['이 정보 지우기',()=>{toTrash('d'+id+Date.now(),'d',c.t,{...c,id});stamp('desk/'+id,null);closeSh();flush();go();toast('되살리기함으로 옮겼어요','',null,4000)},'dg']]:[]));
+ draw();if(files)add(files)};
+/* 크게 보기: 두 손가락 확대, 두 번 누르면 확대/원래대로 */
+const iv=document.createElement('div');iv.id='iv';iv.hidden=true;document.body.appendChild(iv);
+const imView=async(id,j)=>{const c=val('desk/'+id),L=(c&&c.im)||[],x=L[j];if(!x)return;iv.innerHTML=`<img alt="${esc(c.t)}" draggable="false"><button class="ivx" aria-label="닫기">×</button>${L.length>1?`<button class="ivp" aria-label="이전">‹</button><button class="ivn" aria-label="다음">›</button><span class="ivc">${j+1} / ${L.length}</span>`:''}`;iv.hidden=false;const m=iv.querySelector('img');
+ const mv=d=>e=>{e.stopPropagation();imView(id,(j+d+L.length)%L.length)};iv.querySelector('.ivx').onclick=e=>{e.stopPropagation();iv.hidden=true;iv.innerHTML=''};if(L.length>1){iv.querySelector('.ivp').onclick=mv(-1);iv.querySelector('.ivn').onclick=mv(1)}
+ let s=1,tx=0,ty=0,last=0,moved=0;const P=new Map(),set=()=>{const w=m.offsetWidth*s,h=m.offsetHeight*s,a=Math.max(0,(w-innerWidth)/2),b=Math.max(0,(h-innerHeight)/2);tx=Math.max(-a,Math.min(a,tx));ty=Math.max(-b,Math.min(b,ty));m.style.transform=`translate(${tx}px,${ty}px) scale(${s})`},
+  zoom=(k,x,y)=>{const n=Math.max(1,Math.min(8,k)),cx=x-innerWidth/2,cy=y-innerHeight/2;tx=cx-(cx-tx)*n/s;ty=cy-(cy-ty)*n/s;s=n;set()};
+ m.onpointerdown=e=>{e.preventDefault();try{m.setPointerCapture(e.pointerId)}catch(_){}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0};
+ m.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];if(P.size===1){tx+=n[0]-o[0];ty+=n[1]-o[1];moved+=Math.abs(n[0]-o[0])+Math.abs(n[1]-o[1]);set()}else{const z=[...P].find(q=>q[0]!==e.pointerId)[1],d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);moved=99;zoom(s*d(n,z)/Math.max(1,d(o,z)),(n[0]+z[0])/2,(n[1]+z[1])/2)}P.set(e.pointerId,n)};
+ m.onpointerup=e=>{P.delete(e.pointerId);if(moved<8&&!P.size){if(Date.now()-last<320){zoom(s>1?1:2.5,e.clientX,e.clientY);last=0}else last=Date.now()}};m.onpointercancel=e=>P.delete(e.pointerId);m.onwheel=e=>{e.preventDefault();zoom(s*(e.deltaY<0?1.15:.87),e.clientX,e.clientY)};
+ let u=null;try{u=await imGet(x.i)}catch(e){}if(u)m.src=u;else{iv.hidden=true;toast('이미지를 아직 불러오지 못했어요. 인터넷과 로그인을 확인해 주세요.','',null,5000)}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!iv.hidden){iv.hidden=true;iv.innerHTML=''}});
 /* ===== Google 로그인과 드라이브 =====
    권한은 drive.file 하나: 이 앱이 만든 파일만 읽고 쓸 수 있고, 드라이브의 다른 파일은 볼 수 없다. */
 const SCOPE='https://www.googleapis.com/auth/drive.file',API='https://www.googleapis.com/drive/v3/',UP='https://www.googleapis.com/upload/drive/v3/files',FNAME='비행준비 데이터.json';
@@ -592,12 +647,12 @@ async function sync(){
    else{const bd='fp'+Math.random().toString(36).slice(2);r=await api(UP+'?uploadType=multipart&fields=id,headRevisionId',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:'--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:FNAME,mimeType:'application/json',appProperties:{fp:'data'}})+'\r\n--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+bd+'--'})}
    const j=await r.json();if(!same())return;DB.fid=j.id;DB.rev=j.headRevisionId;if(edits===e0)DB.dirty=false;else again=true;keep();
   }
-  status('ok');
+  status('ok');imUp();
  }catch(e){if(e.st===401){setTok(null);status('need')}else status(navigator.onLine&&e.name!=='TypeError'?'err':'off');again=false}
  finally{syncing=false;if(next||again){again=false;clearTimeout(sT);sT=setTimeout(sync,next||300)}}
 }
 const enter=()=>{openStore();AUTH=true;LMSG='';if(!location.hash||location.hash==='#')history.replaceState(null,'','#home');go(1);if(ACC){status(tokOk()?'busy':navigator.onLine?'need':'off');sync()}else status('local')};
-const leave=()=>{clearTimeout(tm);clearTimeout(sT);lsS('fp1',null);lsS(skey(),null);lsS('fp2acct',null);setTok(null);AUTH=false;ACC=null;cur=null;S=null;history.replaceState(null,'','#home');go(1)};
+const leave=()=>{imWipe(skey()+'|');clearTimeout(tm);clearTimeout(sT);lsS('fp1',null);lsS(skey(),null);lsS('fp2acct',null);setTok(null);AUTH=false;ACC=null;cur=null;S=null;history.replaceState(null,'','#home');go(1)};
 /* 계정 · 백업 창 */
 const dm=$('#dm'),dmsg=t=>{$('#dmm').textContent=t};
 const dmImp=txt=>{try{const o=JSON.parse(txt);if(o&&o.type==='pack'){packOpen(o);return}let c=null;if(o&&o.v===2&&o.c)c=o.c;else{const s=o&&o.S?o.S:o;if(!s||!s.info||!s.memo)throw 0;c=cells(s,1)}const K=Object.keys(c).filter(k=>c[k]&&c[k].d!=null);if(!K.length)throw 0;commit();const b4={...DB.c},ch=K.filter(k=>!b4[k]||b4[k].d==null||JSON.stringify(b4[k].d)!==JSON.stringify(c[k].d)),ow=ch.filter(k=>b4[k]&&b4[k].d!=null).length;
@@ -613,7 +668,7 @@ document.addEventListener('click',e=>{
  else if(m==='copy'){const t=JSON.stringify({app:'flight-prep',v:2,c:DB.c}),bad=()=>{const x=$('#dmt');x.hidden=false;x.value=t;x.focus();x.select();dmsg('자동 복사가 안 돼요. 위 글자를 모두 선택해 복사해 주세요')};try{navigator.clipboard.writeText(t).then(()=>dmsg('복사했어요. 옮길 곳의 ⋯ 메뉴에서 붙여넣어 가져오기를 눌러 주세요'),bad)}catch(x){bad()}}
  else if(m==='paste'){const x=$('#dmt');if(x.hidden||!x.value.trim()){x.hidden=false;x.focus();dmsg('붙여 넣은 뒤 한 번 더 눌러 주세요')}else{dmImp(x.value);if(dm.hidden){x.value='';x.hidden=true}}}
  else if(m==='save'){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'flight-prep',v:2,c:DB.c})],{type:'application/json'}));a.download='flight-prep-backup-'+new Date().toLocaleDateString('sv')+'.json';document.body.appendChild(a);a.click();a.remove();dmsg('백업 파일을 저장했어요')}catch(x){dmsg('파일을 저장하지 못했어요')}}
- else if(m==='out'){(async()=>{commit();if(DB.dirty&&!b.dataset.arm){await sync();if(DB.dirty){b.dataset.arm=1;b.textContent='그래도 로그아웃';dmsg('아직 드라이브에 올라가지 않은 내용이 있어요. 지금 로그아웃하면 그 내용은 사라져요.');return}}dm.hidden=true;leave()})()}
+ else if(m==='out'){(async()=>{commit();if(!b.dataset.arm){if(DB.dirty)await sync();await imUp();if(DB.dirty||(await imWait()).length){b.dataset.arm=1;b.textContent='그래도 로그아웃';dmsg('아직 드라이브에 올라가지 않은 내용이 있어요. 지금 로그아웃하면 그 내용은 사라져요.');return}}dm.hidden=true;leave()})()}
 });
 document.addEventListener('change',e=>{if(e.target.id!=='dmf')return;const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>dmImp(String(r.result));r.readAsText(f);e.target.value=''});
 const SP={};let hp=location.hash;addEventListener('hashchange',()=>{SP[hp]=scrollY;hp=location.hash;go();scrollTo(0,SP[hp]||0)});
