@@ -581,3 +581,6 @@ label.tl:focus-within{box-shadow:inset 0 0 0 2px var(--navy)}label.tl input:focu
 .cia{aspect-ratio:1;border:1.5px dashed var(--fb);border-radius:10px;background:none;color:var(--navy);font-size:24px;font-weight:700;display:grid;place-content:center;justify-items:center;line-height:1.1}.cia small{font-size:13px}
 #iv{position:fixed;inset:0;z-index:99;background:#05080f;display:grid;place-items:center;overflow:hidden;touch-action:none}#iv[hidden]{display:none}#iv img{max-width:100vw;max-height:100dvh;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #iv button,.ivc{position:absolute;border:0;border-radius:999px;background:rgba(40,52,78,.85);color:#fff;font-weight:700}#iv button{width:46px;height:46px;font-size:26px;line-height:1}#iv .ivx{top:calc(12px + env(safe-area-inset-top));right:12px}#iv .ivp{left:10px;top:calc(50% - 23px)}#iv .ivn{right:10px;top:calc(50% - 23px)}.ivc{bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:6px 14px;font-size:14px}
+
+/* 메모 순서 이동 */
+.td>.rg{flex:none;align-self:stretch;width:36px;height:auto;min-height:36px;margin:0 -6px 0 -4px;font-size:19px}.sw.mv.lift{position:relative;z-index:6;overflow:visible}.sw.mv.lift>.td{box-shadow:0 0 0 2px var(--navy),0 10px 24px rgba(15,27,61,.3)}.sw.mv.lift>.dl{visibility:hidden}
