@@ -105,8 +105,8 @@ const sel=()=>`<select data-p="info.at"><option value="">선택</option>${AT.map
 const fn=x=>{const r=S.info.fl[x==='o'?0:1];return r&&r.on&&r.n?`<span>KE${esc(r.n)}</span>`:''};
 const KP=(p,ph,k)=>`<input type="text" readonly inputmode="none" data-kp="${k}" data-p="${p}" value="${esc(gp(p))}" placeholder="${ph}">`;
 const FL2=()=>S.info.fl.map((r,i)=>{const p='info.fl.'+i;return `<div class="sw"><button class="dl" data-a="del" data-p="info.fl" data-i="${i}">삭제</button><div class="row fl${r.on?' on':''}" data-on="${p}.on"><label><span>편명</span><span class="pf"><b>KE</b>${KP(p+'.n','편명','n')}</span></label><label><span>UTC</span>${KP(p+'.u','DEP-ARR','utc')}</label></div></div>`}).join('')+`<button class="add" data-a="add" data-p="info.fl" data-k="n,u" aria-label="편 추가">+</button>`;
-const TD=(x,f)=>{const p='memo.'+x+'.'+f[0];return `<h3${f[0]==='k'?' class="kh"':''}>${f[1]}${f[0]==='k'?`<label class="hb3">PDF 불러오기<input type="file" accept="application/pdf,.pdf" data-pdf="${x}"></label>`:''}</h3>`+gp(p).map((r,i)=>`<div class="sw mv"><button class="dl" data-a="del" data-p="${p}" data-i="${i}">삭제</button><div class="td${r.c?' done':''}"><button class="ck" data-a="ck" data-p="${p}.${i}.c" aria-label="완료"></button><textarea class="tt" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="1" data-p="${p}.${i}.t">${esc(r.t)}</textarea><button class="rg" aria-label="위아래로 끌어 순서 이동">≡</button></div></div>`).join('')+`<button class="add" data-a="add" data-p="${p}" data-k="t" aria-label="${f[1]} 추가">+</button>`};
-const rv2=(r,i)=>{const p='rev.'+i+'.';return `<div class="sw rvw"><button class="dl" data-a="delrev" data-i="${i}">삭제</button><details class="card rv" data-i="${i}" ${i===ex?'open':''}><summary><b class="sd">${esc(r.d)}</b><span class="sr">${esc(r.r)}</span><span class="sc">${esc(r.c)}</span></summary><div class="rvf"><label class="s3"><span>날짜</span><span class="dt"><b>${esc(r.d)}</b>${I(p+'d','','','date')}</span></label><label class="s3"><span>노선</span>${I(p+'r','ICN-PEK','up')}</label><label class="s2"><span>성함</span>${IM(p+'c','',4)}</label><label class="s2"><span>사번</span>${IM(p+'e','',7,'numeric')}</label><label class="s2"><span>경력</span>${IM(p+'k','기종',10)}</label>${dirs.map(([x,n])=>`<div class="s6 rvd ${x}"><b>${n}</b><label><span>SID</span>${PK(p+x+'sd','sid',x)}</label><label><span>STAR</span>${PK(p+x+'s','star',x)}</label>${x==='i'?`<label class="w2"><span>INIT ALT</span>${KP(p+'ia','','alt')}</label>`:''}</div>`).join('')}<label class="s6"><span>기타</span>${T(p+'t')}</label></div></details></div>`};
+const TD=(x,f)=>{const p='memo.'+x+'.'+f[0];return `<h3 class="kh">${f[1]}<button class="hb3" data-a="pdfp" data-x="${x}" data-k="${f[0]}" aria-label="${f[1]} PDF 불러오기">PDF 불러오기</button></h3>`+gp(p).map((r,i)=>`<div class="sw mv"><button class="dl" data-a="del" data-p="${p}" data-i="${i}">삭제</button><div class="td${r.c?' done':''}"><button class="ck" data-a="ck" data-p="${p}.${i}.c" aria-label="완료"></button><textarea class="tt" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" rows="1" data-p="${p}.${i}.t">${esc(r.t)}</textarea><button class="rg" aria-label="위아래로 끌어 순서 이동">≡</button></div></div>`).join('')+`<button class="add" data-a="add" data-p="${p}" data-k="t" aria-label="${f[1]} 추가">+</button>`};
+const rv2=(r,i)=>{const p='rev.'+i+'.';return `<div class="sw rvw"><button class="dl" data-a="delrev" data-i="${i}">삭제</button><details class="card rv" data-i="${i}" ${i===ex?'open':''}><summary><b class="sd">${esc(r.d)}</b><span class="sr">${esc(r.r)}</span><span class="sc">${esc(rvN(r))}</span></summary><div class="rvf"><label class="s3"><span>날짜</span><span class="dt"><b>${esc(r.d)}</b>${I(p+'d','','','date')}</span></label><label class="s3"><span>노선</span>${I(p+'r','ICN-PEK','up')}</label><label class="s2"><span>성함</span>${IM(p+'c','',4)}</label><label class="s2"><span>사번</span>${IM(p+'e','',7,'numeric')}</label><label class="s2"><span>경력</span>${IM(p+'k','기종',10)}</label>${rvX(r,p)}${dirs.map(([x,n])=>`<div class="s6 rvd ${x}"><b>${n}</b><label><span>SID</span>${PK(p+x+'sd','sid',x)}</label><label><span>STAR</span>${PK(p+x+'s','star',x)}</label>${x==='i'?`<label class="w2"><span>INIT ALT</span>${KP(p+'ia','','alt')}</label>`:''}</div>`).join('')}<label class="s6"><span>기타</span>${T(p+'t')}</label></div></details></div>`};
 const AS=(l,v)=>`<div class="apf"><span>${l}</span><b class="apx">${esc(v)}</b><b class="ic">${ic(v)}</b></div>`;
 const AB=(p,l,ph)=>`<label class="apf"><span>${l}</span>${I(p,ph,'ap')}<b class="ic" data-ic="${p}">${ic(gp(p))}</b></label>`;
 const IM=(p,ph,mx,md)=>`<input type="text" data-p="${p}" value="${esc(gp(p))}" placeholder="${ph}" maxlength="${mx}"${md?` inputmode="${md}"${md==='numeric'?' data-num="1"':''}`:''} autocomplete="off">`;
@@ -198,11 +198,20 @@ const go=top=>{const w=where(),y0=scrollY,sk=JSON.stringify(w)+(w.s==='desk'?DT:
  document.querySelectorAll('#nav button').forEach(b=>b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  document.querySelectorAll('textarea.tt,#v textarea').forEach(fit);document.querySelectorAll('[data-fw]').forEach(fitW);if(w.s==='r'&&tab==='rev')search('');imgs();if(top)scrollTo(0,0);else if(same)hold(y0)};
 /* 기장님(Duty C) 성함·사번을 오늘 이 노선 후기의 빈칸에 채운다 */
-const cap=()=>{const x=S.info.cr.find(x=>String(x.d||'').trim().toUpperCase()==='C')||{};return {c:x.n||'',e:x.e||''}};
+/* ===== 함께 탄 사람(나 제외) → 후기 =====
+   내 이름은 ⋯ 에서 적어 두면 내 드라이브에만 저장된다. 안 적었으면 Duty F 를 나로 본다. */
+const nmz=s=>String(s||'').replace(/\s/g,''),dut=x=>nmz(x.d).toUpperCase();
+const others=()=>{const L=S.info.cr.filter(x=>nmz(x.n)||nmz(x.e)),me=nmz(CFG.me);let i=me?L.findIndex(x=>nmz(x.n)===me):-1;if(!me)L.forEach((x,j)=>{if(dut(x)[0]==='F')i=j});
+ const r=L.filter((_,j)=>j!==i);return r.filter(x=>dut(x)[0]==='C').concat(r.filter(x=>dut(x)[0]!=='C')).map(x=>({c:x.n||'',e:x.e||''}))};
+const cap=()=>others()[0]||{c:'',e:''},capX=()=>others().slice(1).map(x=>({...x,k:''}));
+const rvN=r=>[r.c,...(r.cx||[]).map(x=>x.c)].filter(Boolean).join(' · ');
+const rvX=(r,p)=>(r.cx||[]).map((_,j)=>{const q=p+'cx.'+j+'.';return `<div class="s6 rvx"><label><span>성함</span>${IM(q+'c','',4)}</label><label><span>사번</span>${IM(q+'e','',7,'numeric')}</label><label><span>경력</span>${IM(q+'k','기종',10)}</label><button class="rvd2" data-a="rvxd" data-i="${p.split('.')[1]}" data-j="${j}" aria-label="이 줄 빼기">×</button></div>`}).join('')+`<button class="lnk s6 rvp" data-a="rvxa" data-i="${p.split('.')[1]}">+ 한 명 더</button>`;
+document.addEventListener('input',e=>{const m=String((e.target.dataset||{}).p||'').match(/^rev\.(\d+)\.(c$|cx\.)/);if(m){const s=document.querySelector('.rv[data-i="'+m[1]+'"] .sc');if(s)s.textContent=rvN(REV[+m[1]])}else if(e.target.id==='dmn'){CFG.me=e.target.value.trim();sv()}});
 const today=()=>new Date().toLocaleDateString('sv');
-const revCap=()=>{const p=cap();if(!p.c&&!p.e)return;let n=0;REV.forEach(r=>{if(r.d===today()&&r.r===cur&&!r.c&&!r.e){r.c=p.c;r.e=p.e;n++}});if(n)sv()};
+const revCap=()=>{const o=others();if(!o.length)return;let n=0;REV.forEach(r=>{if(r.d!==today()||r.r!==cur)return;if(!r.c&&!r.e){r.c=o[0].c;r.e=o[0].e;n++}if(r.nx)return;
+ o.slice(1).forEach(x=>{const a=[r,...(r.cx||[])];if(a.some(q=>(nmz(q.c)&&nmz(q.c)===nmz(x.c))||(nmz(q.e)&&nmz(q.e)===nmz(x.e))))return;const z=(r.cx||[]).find(q=>!nmz(q.c)&&!nmz(q.e));if(z){z.c=x.c;z.e=x.e}else(r.cx=r.cx||[]).push({c:x.c,e:x.e,k:''});n++})});if(n)sv()};
 /* 후기: 평소엔 이 노선만, 검색하면 모든 노선 */
-const search=v=>{v=v.trim().toLowerCase();const rk=cur.split('-').reverse().join('-');let n=0;document.querySelectorAll('.rv').forEach(d=>{const r=REV[+d.dataset.i],R=String(r.r||'').toUpperCase().replace(/\s*[-~→/]\s*/g,'-').trim(),m=v?[r.d,r.r,r.c,r.e,r.k,r.osd,r.os,r.isd,r.is,r.ia,r.t].join(' ').toLowerCase().includes(v):(RF||!R||R===cur||R===rk||+d.dataset.i===ex);d.parentNode.style.display=m?'':'none';if(m)n++;if(v)d.open=m});
+const search=v=>{v=v.trim().toLowerCase();const rk=cur.split('-').reverse().join('-');let n=0;document.querySelectorAll('.rv').forEach(d=>{const r=REV[+d.dataset.i],R=String(r.r||'').toUpperCase().replace(/\s*[-~→/]\s*/g,'-').trim(),m=v?[r.d,r.r,r.c,r.e,r.k,...(r.cx||[]).flatMap(q=>[q.c,q.e,q.k]),r.osd,r.os,r.isd,r.is,r.ia,r.t].join(' ').toLowerCase().includes(v):(RF||!R||R===cur||R===rk||+d.dataset.i===ex);d.parentNode.style.display=m?'':'none';if(m)n++;if(v)d.open=m});
  const e=$('#rvn');if(e){e.hidden=n>0;e.textContent=v?'검색 결과가 없어요.':'이 노선의 후기가 아직 없어요. + 버튼으로 추가해 보세요.'}};
 document.addEventListener('input',e=>{const t=e.target,p=t.dataset.p;if(p){if(t.dataset.num)t.value=t.value.replace(/\D/g,'');if(/^rev\.\d+\.r$/.test(p)&&t.value!==t.value.toUpperCase()){const c=t.selectionStart;t.value=t.value.toUpperCase();try{t.setSelectionRange(c,c)}catch(x){}}if(t.dataset.re){const q=t.dataset.re,own=t.value==='__e'||t.value==='기타';sp(p,own?'기타':t.value);if(t.value==='기타')sp(q+'.ko','');RE=own?q:'';sv();const h=t.parentNode;t.outerHTML=RB(gp(q),q);const n=h.querySelector('.rl');if(n.dataset.fw)fitW(n);if(own){n.focus();n.select()}return}if(t.dataset.fw)fitW(t);sp(p,t.value);if(p==='info.dp'||p==='info.ar'||/^memo\.[oi]\.fl$/.test(p))hdr();if(/^info\.(dp|ar|al)$/.test(p)){const c=document.querySelector('.ic[data-ic="'+p+'"]');if(c)c.textContent=ic(t.value)}if(t.tagName==='TEXTAREA')fitQ(t);if(p.indexOf('pack.')===0){sv();return}const m=p.match(/^rev\.(\d+)\.([drc])$/);if(m){const s=document.querySelector('.rv[data-i="'+m[1]+'"] .s'+m[2]);if(s)s.textContent=t.value;if(m[2]==='d')t.previousElementSibling.textContent=t.value}sv()}else if(t.id==='q')search(t.value);else if(t.id==='aq'){AQ=t.value;$('#al').innerHTML=apList()}else if(t.id==='na'){NQ=t.value;$('#nal').innerHTML=naList()}else if(t.id==='nd'){t.value=t.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3);const c=ic(t.value);$('#ndm').textContent=t.value.length<3?'':c||'등록되지 않은 코드예요';}});
 document.addEventListener('click',e=>{
@@ -217,7 +226,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.c&&!b.dataset.arm){b.dataset.arm=1;const t=b.textContent;b.textContent='한 번 더 눌러 삭제';b.classList.add('warn');setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent=t;b.classList.remove('warn')}},3000);return}
  if(a==='add'){gp(b.dataset.p).push(Object.fromEntries(b.dataset.k.split(',').map(k=>[k,''])));sv();go();if(b.dataset.k==='t'){const q=document.querySelectorAll('[data-p^="'+b.dataset.p+'."].tt');if(q.length)q[q.length-1].focus()}}
  else if(a==='del'){const u=snap();gp(b.dataset.p).splice(+b.dataset.i,1);sv();go();u()}
- else if(a==='newrev'){S.rev.push({id:Date.now(),d:new Date().toLocaleDateString('sv'),r:cur,c:cap().c,e:cap().e,osd:'',os:'',isd:'',is:'',t:''});ex=S.rev.length-1;sv();go();const d=document.querySelector('.rv[data-i="'+ex+'"]');if(d)d.scrollIntoView({block:'center'})}
+ else if(a==='newrev'){S.rev.push({id:Date.now(),d:new Date().toLocaleDateString('sv'),r:cur,c:cap().c,e:cap().e,cx:capX(),osd:'',os:'',isd:'',is:'',t:''});ex=S.rev.length-1;sv();go();const d=document.querySelector('.rv[data-i="'+ex+'"]');if(d)d.scrollIntoView({block:'center'})}
  else if(a==='delrev')delRev(+b.dataset.i);
  else if(a==='ck'){const v=gp(b.dataset.p)!==true;sp(b.dataset.p,v);b.parentNode.classList.toggle('done',v);sv();const g=b.closest('.pg');if(g)$('#pc'+g.dataset.pg).innerHTML=cnt(PACK.g[+g.dataset.pg].items)}
  else if(a==='addfr'){S.frq[b.dataset.d].push({n:'',k:'',ko:'',fs:[{f:''}]});sv();go()}
@@ -228,6 +237,9 @@ document.addEventListener('click',e=>{
  else if(a==='impf')impOpen('f',b.dataset.x);
  else if(a==='schd')editDay(+b.dataset.i);
  else if(a==='schm'){const d=new Date(+SM.slice(0,4),+SM.slice(5)-1+ +b.dataset.v,1);SM=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');SD=0;go()}
+ else if(a==='pdfp')pick(false,l=>kPdf(l[0],b.dataset.x,b.dataset.k),'application/pdf,.pdf');
+ else if(a==='rvxa'){const r=S.rev[+b.dataset.i];ex=+b.dataset.i;(r.cx=r.cx||[]).push({c:'',e:'',k:''});sv();go()}
+ else if(a==='rvxd'){const u=snap('한 줄을 뺐어요'),r=S.rev[+b.dataset.i];ex=+b.dataset.i;r.cx.splice(+b.dataset.j,1);r.nx=true;sv();go();u()}
  else if(a==='schp')pick(false,l=>schImg(l[0]));
  else if(a==='imadd')pick(true,l=>editCard('',l));
  else if(a==='imv')imView(b.dataset.id,+b.dataset.i);
@@ -294,7 +306,7 @@ kp.addEventListener('dblclick',e=>e.preventDefault());
 let kt=null;
 const dg2=s=>String(s).replace(/\D/g,''),fa=d=>d.length>=4?d+"'":d.length===3?'FL'+d:d;
 const DIG='1 2 3 4 5 6 7 8 9 ⌫ 0 완료',AL='A B C D E F G H I J K L M N O P Q R S T U V W X Y Z ⌫ 완료';
-const KS={ci:{c:3,k:DIG},am:{c:3,k:'1 2 3 4 5 6 7 8 9 . 0 ⌫ 완료'},n:{c:3,k:DIG},utc:{c:3,k:DIG},alt:{c:3,k:DIG},rwy:{c:3,k:'1 2 3 4 5 6 7 8 9 L 0 R ⌫ 완료'},cg:{c:3,k:'1 2 3 4 5 6 7 8 9 . 0 % ⌫ 완료'},frq:{c:3,k:DIG},eng:{c:7,k:AL},tm:{c:3,k:DIG},fu:{c:3,k:'1 2 3 4 5 6 7 8 9 . 0 ⌫ 완료'}};
+const KS={ci:{c:3,k:DIG},am:{c:3,k:'1 2 3 4 5 6 7 8 9 . 0 ⌫ 완료'},n:{c:3,k:DIG},utc:{c:3,k:DIG},alt:{c:3,k:DIG},rwy:{c:3,k:'1 2 3 4 5 6 7 8 9 L C R ⌫ 0 완료'},cg:{c:3,k:'1 2 3 4 5 6 7 8 9 . 0 % ⌫ 완료'},frq:{c:3,k:DIG},eng:{c:7,k:AL},tm:{c:3,k:DIG},fu:{c:3,k:'1 2 3 4 5 6 7 8 9 . 0 ⌫ 완료'}};
 const kapply=(kind,v,k)=>{
  if(kind==='n'){const d=k==='⌫'?dg2(v).slice(0,-1):(dg2(v)+k);return d.slice(0,4)}
  if(kind==='utc'){const d=(k==='⌫'?dg2(v).slice(0,-1):(dg2(v)+k)).slice(0,8);return d.length>=4?d.slice(0,4)+'-'+d.slice(4):d}
@@ -432,14 +444,14 @@ const readPdf=async(buf,tell)=>{const L=await pdfLib(),K=await import('./pdf.cma
   if(!out.length||drawn)for(let n=1;n<=doc.numPages;n++){if(tell(n,doc.numPages,1))return null;const pg=await doc.getPage(n),W=words(L,await pg.getTextContent(),pg.getViewport({scale:1}));if(W.length)(await byColor(pg,W)).forEach(t=>{if(!out.some(o=>o.p===n&&(o.t.includes(t)||t.includes(o.t))))out.push({p:n,t})});pg.cleanup()}
  }finally{task.destroy()}
  const seen={};return {text,list:out.sort((a,b)=>a.p-b.p).filter(r=>{const k=r.t.replace(/\s+/g,'');if(!/[0-9A-Za-z가-힣]/.test(k)||seen[k])return false;seen[k]=1;return true})}};
-const kPdf=async(file,x)=>{const n=x==='o'?'Outbound':'Inbound',rk=cur;openSh('PDF 읽는 중',file.name,'<p class="mu" id="pdm">준비하는 중…</p>');const job=pdfJob;
+const MN={k:'K-file',n:'NOTAM',f:'FLEET NOTICE'};
+const kPdf=async(file,x,kd)=>{const n=x==='o'?'Outbound':'Inbound',rk=cur;openSh('PDF 읽는 중',file.name,'<p class="mu" id="pdm">준비하는 중…</p>');const job=pdfJob;
  try{const r=await readPdf(new Uint8Array(await file.arrayBuffer()),(i,t,c)=>{const e=$('#pdm');if(e)e.textContent=(c?'형광펜 색 찾는 중 ':'')+i+' / '+t+'쪽';return job!==pdfJob});if(!r||job!==pdfJob||cur!==rk)return;
   if(!r.list.length){openSh('하이라이트를 찾지 못했어요',r.text?'글자는 읽었지만 하이라이트한 부분이 없었어요. 하이라이트를 저장한 파일이 맞는지 확인해 주세요.':'글자가 아니라 사진으로 된 PDF라 내용을 읽을 수 없어요.','');return}
-  const have=S.memo[x].k.map(q=>String(q.t).replace(/\s+/g,'')),l=r.list.map(q=>({h:q.p+'쪽',t:q.t})),nw=l.filter(q=>!have.includes(q.t.replace(/\s+/g,'')));
-  if(!nw.length){openSh('새로 추가할 내용이 없어요','하이라이트 '+l.length+'개가 모두 K-file에 이미 있어요.','');return}
-  openSh('하이라이트 '+nw.length+'개를 찾았어요',n+' K-file 아래에 추가돼요. 지금 있는 메모는 그대로 있어요.',checks(nw),[['선택한 내용 추가',()=>{const p=picked();if(!p.length)return;const u=snap('K-file에 '+p.length+'개를 추가했어요');p.forEach(i=>S.memo[x].k.push({t:nw[i].t,c:false}));closeSh();sv();go();u()}]])}
+  const have=S.memo[x][kd].map(q=>String(q.t).replace(/\s+/g,'')),l=r.list.map(q=>({h:q.p+'쪽',t:q.t})),nw=l.filter(q=>!have.includes(q.t.replace(/\s+/g,'')));
+  if(!nw.length){openSh('새로 추가할 내용이 없어요','하이라이트 '+l.length+'개가 모두 '+MN[kd]+'에 이미 있어요.','');return}
+  openSh('하이라이트 '+nw.length+'개를 찾았어요',n+' '+MN[kd]+' 아래에 추가돼요. 지금 있는 메모는 그대로 있어요.',checks(nw),[['선택한 내용 추가',()=>{const p=picked();if(!p.length)return;const u=snap(MN[kd]+'에 '+p.length+'개를 추가했어요');p.forEach(i=>S.memo[x][kd].push({t:nw[i].t,c:false}));closeSh();sv();go();u()}]])}
  catch(e){if(job!==pdfJob)return;openSh('PDF를 열지 못했어요',e&&e.name==='PasswordException'?'암호가 걸린 PDF예요. 암호를 푼 파일로 다시 시도해 주세요.':'파일이 손상됐거나 읽기 도구를 불러오지 못했어요. 인터넷이 될 때 다시 시도해 주세요.','')}};
-document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.dataset.pdf)return;const f=t.files[0],x=t.dataset.pdf;t.value='';if(f)kPdf(f,x)});
 /* 옆으로 밀 때 페이지가 따라 움직이지 않게 (슬라이드 오버) */
 let tsw=null;document.addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('.sw>:not(.dl)');tsw=t&&e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,h:0}:null},{passive:true});
 document.addEventListener('touchmove',e=>{if(!tsw)return;if(!tsw.h){const dx=Math.abs(e.touches[0].clientX-tsw.x),dy=Math.abs(e.touches[0].clientY-tsw.y);if(dx<4&&dy<4)return;if(dx<=dy){tsw=null;return}tsw.h=1}if(e.cancelable)e.preventDefault()},{passive:false});
@@ -582,7 +594,7 @@ const imgs=()=>{document.querySelectorAll('img[data-im]:not([src])').forEach(asy
  const n=e.parentNode&&e.parentNode.querySelector('.imn');if(u){e.src=u;if(n)n.remove()}else if(e.parentNode&&!n)e.insertAdjacentHTML('afterend','<span class="imn">아직 불러오지 못했어요. 인터넷과 로그인 상태를 확인해 주세요.</span>')})};
 document.addEventListener('toggle',e=>{if(e.target.open&&e.target.dataset&&e.target.dataset.dk)imgs()},true);
 /* 파일 고르는 창을 띄운 사이 화면이 다시 그려져도 끊기지 않게 화면 밖에서 고른다 */
-const pick=(multi,cb)=>{const f=document.createElement('input');f.type='file';f.accept='image/*';f.multiple=multi;f.id='pk';f.style.cssText='position:fixed;left:-999px';const o=$('#pk');if(o)o.remove();document.body.appendChild(f);f.onchange=()=>{const l=[...f.files];f.remove();if(l.length)cb(l)};f.click()};
+const pick=(multi,cb,ac)=>{const f=document.createElement('input');f.type='file';f.accept=ac||'image/*';f.multiple=multi;f.id='pk';f.style.cssText='position:fixed;left:-999px';const o=$('#pk');if(o)o.remove();document.body.appendChild(f);f.onchange=()=>{const l=[...f.files];f.remove();if(l.length)cb(l)};f.click()};
 const shrink=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),m=new Image();m.onload=()=>{const k=Math.min(1,2400/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(m.naturalWidth*k));c.height=Math.max(1,Math.round(m.naturalHeight*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';g.drawImage(m,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok({b,w:c.width,h:c.height}):no(new Error('blob')),'image/jpeg',.88)};m.onerror=()=>{URL.revokeObjectURL(u);no(new Error('decode'))};m.src=u});
 const editCard=(id,files)=>{const c=id?val('desk/'+id):{t:'',b:''};if(!c)return;const nid=id||'c'+Date.now(),im=(c.im||[]).map(x=>({x})),jobs=[];let busy=false;
  const draw=()=>{const s=$('#cis');if(!s)return;s.innerHTML=im.map((q,j)=>`<div class="cit">${q.u?`<img src="${q.u}" alt="">`:q.x?imTag(q.x):'<span>준비 중</span>'}<button data-rm="${j}" aria-label="이 이미지 빼기">×</button></div>`).join('')+'<button class="cia" id="cia">+<small>이미지</small></button>';
@@ -678,7 +690,7 @@ const dmImp=txt=>{try{const o=JSON.parse(txt);if(o&&o.type==='pack'){packOpen(o)
  openSh('백업을 가져올까요?',ow?`지금 내용 중 ${ow}곳이 백업했을 때의 내용으로 바뀌어요.`:'지금 있는 내용은 그대로 두고, 없는 것만 더해져요.','',[['가져오기',put,ow?'dg':'']])}catch(x){dmsg('가져오지 못했어요. 이 앱의 백업이나 자료 파일인지 확인해 주세요')}};
 document.addEventListener('click',e=>{
  if(e.target.closest('#chip')){if(ST==='need')login();else sync();return}
- if(e.target.closest('#mn')){commit();$('#dma').textContent=ACC?ACC.email:'로그인하지 않음 · 이 기기에만 저장돼요';$('#lo').hidden=!ACC;$('#lo').textContent='로그아웃';delete $('#lo').dataset.arm;$('#dmt').value='';$('#dmt').hidden=true;dmsg('');dm.hidden=false;return}
+ if(e.target.closest('#mn')){commit();$('#dma').textContent=ACC?ACC.email:'로그인하지 않음 · 이 기기에만 저장돼요';$('#lo').hidden=!ACC;$('#lo').textContent='로그아웃';delete $('#lo').dataset.arm;$('#dmt').value='';$('#dmn').value=CFG.me||'';$('#dmt').hidden=true;dmsg('');dm.hidden=false;return}
  if(e.target===dm){dm.hidden=true;return}
  const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
  if(m==='close')dm.hidden=true;
