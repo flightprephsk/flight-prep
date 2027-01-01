@@ -126,7 +126,7 @@ const rt=x=>{const a=(S.info.dp||'').toUpperCase(),b=(S.info.ar||'').toUpperCase
 const H2=(x,n,extra,k,btn)=>k?`<h2 class="fh2"><button class="fd" data-a="fold" data-k="${k+x}" aria-expanded="${!folded(k+x)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>${n}</button><span class="rt">${esc(rt(x))}${extra||''}</span>${btn||''}</h2>`:`<h2><span>${n}</span><span class="rt">${esc(rt(x))}${extra||''}</span></h2>`;
 const FB=k=>`<div class="fb"${folded(k)?' hidden':''}>`;
 const V={
-info(){return `<section class="card"><div class="ap3">${AS('출발',S.info.dp)}${AS('도착',S.info.ar)}${AB('info.al','교체','---')}</div><h3>편명</h3>${FL2()}<div class="row ac"><label><span>기종</span>${sel()}</label><label><span>기체</span><span class="pf"><b>HL</b>${KP('info.ac','0000','n')}</span></label></div></section><section class="card"><h2>Crew</h2>${L('info.cr',[['n','이름'],['e','사번'],['d','Duty','dc']],'Crew 추가','cr')}</section><div class="cols">${dirs.map(d=>`<section class="card ${d[0]} st">${H2(d[0],d[1]+' 셋업','','x',`<button class="hb2" data-a="imp" data-x="${d[0]}">불러오기</button>`)}${FB('x'+d[0])}<h3 class="ph dep">${TKO}DEP</h3>${L('info.'+d[0]+'.dep',[['rwy','RWY','','rwy'],['sid','SID'],['alt','ALT','','alt'],['cg','C/G','','cg'],['fix','FIX']],'DEP 추가','dp')}<hr class="sep"><h3 class="ph arr">${LND}ARR</h3>${L('info.'+d[0]+'.arr',[['rwy','RWY','','rwy'],['ty','Type','up'],['arr','ARR'],['tx','Tx']],'ARR 추가','ar')}</div></section>`).join('')}</div><button class="wide" data-a="newfl">새 비행으로 비우기<small>기종 · 기체 · Crew를 비우고, 메모의 빗금을 모두 풀어요</small></button><button class="lnk dela" data-a="delr">이 노선 삭제</button>`},
+info(){return `<section class="card"><div class="ap3">${AS('출발',S.info.dp)}${AS('도착',S.info.ar)}${AB('info.al','교체','---')}</div><h3>편명</h3>${dutyBar()}${FL2()}<div class="row ac"><label><span>기종</span>${sel()}</label><label><span>기체</span><span class="pf"><b>HL</b>${KP('info.ac','0000','n')}</span></label></div></section><section class="card"><h2>Crew</h2>${L('info.cr',[['n','이름'],['e','사번'],['d','Duty','dc']],'Crew 추가','cr')}<div id="crv">${crvH()}</div></section><div class="cols">${dirs.map(d=>`<section class="card ${d[0]} st">${H2(d[0],d[1]+' 셋업','','x',`<button class="hb2" data-a="imp" data-x="${d[0]}">불러오기</button>`)}${FB('x'+d[0])}<h3 class="ph dep">${TKO}DEP</h3>${L('info.'+d[0]+'.dep',[['rwy','RWY','','rwy'],['sid','SID'],['alt','ALT','','alt'],['cg','C/G','','cg'],['fix','FIX']],'DEP 추가','dp')}<hr class="sep"><h3 class="ph arr">${LND}ARR</h3>${L('info.'+d[0]+'.arr',[['rwy','RWY','','rwy'],['ty','Type','up'],['arr','ARR'],['tx','Tx']],'ARR 추가','ar')}</div></section>`).join('')}</div><button class="wide" data-a="newfl">새 비행으로 비우기<small>비울 항목을 고를 수 있어요</small></button><button class="lnk dela" data-a="delr">이 노선 삭제</button>`},
 frq(){return `<div class="cols frq B">${dirs.map(d=>`<section class="card ${d[0]}">${H2(d[0],d[1],'','q',d[0]==='i'?'<button class="hb2" data-a="rvf" aria-label="Outbound 역순으로 불러오기">↩ 역순</button><button class="hb2" data-a="impf" data-x="i">불러오기</button>':'<button class="hb2" data-a="impf" data-x="o">불러오기</button>')}${FB('q'+d[0])}${S.frq[d[0]].map((r,i)=>FR(d[0],r,i)).join('')}<button class="add" data-a="addfr" data-d="${d[0]}" aria-label="ATC 구간 추가">+</button></div></section>`).join('')}</div>`},
 memo(){return `<div class="cols">${dirs.map(d=>`<section class="card ${d[0]}">${H2(d[0],d[1],fn(d[0]),'m',`<button class="hb2" data-a="impm" data-x="${d[0]}">불러오기</button>`)}${FB('m'+d[0])}<details class="mm" data-mo="${d[0]}"${(S.mo||{})[d[0]]===false?'':' open'}><summary>VOR U/S · ${d[0]==='o'?'CI · AMPS · ':''}RQF · Init ALT · Time · Fuel</summary><div class="tl vor"><span>VOR U/S</span><div class="v4">${mv(d[0],'v1')}${mv(d[0],'v2')}${mv(d[0],'v3')}${mv(d[0],'v4')}</div></div>${d[0]==='o'?`<div class="tl2"><label class="tl"><span>CI</span>${KP('memo.o.ci','','ci')}</label><label class="tl"><span>AMPS</span>${KP('memo.o.am','','am')}</label></div>`:''}<div class="tl2"><label class="tl"><span>RQF</span>${KP('memo.'+d[0]+'.rq','','fu')}</label><label class="tl"><span>Init ALT</span>${KP('memo.'+d[0]+'.fl','','alt')}</label></div><div class="tl2"><label class="tl"><span>Time</span>${KP('memo.'+d[0]+'.tm','','tm')}</label><label class="tl"><span>Fuel</span>${KP('memo.'+d[0]+'.fu','','fu')}</label></div></details>${[['k','K-file'],['n','NOTAM'],['f','FLEET NOTICE']].map(f=>TD(d[0],f)).join('')}</div></section>`).join('')}</div>`},
 alt(){const all=[];['west','east'].forEach(k=>MD[k].forEach(([m,ft])=>all.push([k,m,ft])));all.sort((a,b)=>b[1]-a[1]);
@@ -166,7 +166,7 @@ land(){const known=lsG('fp2acct'),cid=window.FP_CLIENT_ID;return `<div class="la
 ${window.FP_PREVIEW?`<button class="big" data-a="local">이 기기에서 먼저 써보기</button><p class="who">Google 로그인은 클라이언트 ID를 넣으면 켜져요. 지금 입력한 내용은 처음 로그인할 때 드라이브로 옮겨져요.</p>`
 :cid?`<button class="big" id="lg" data-a="login">${known?'Google 계정으로 계속하기':'Google 계정으로 로그인'}</button>${known?`<p class="who">${esc(known.email)}</p><button class="lnk" data-a="cached">인터넷이 안 될 때: 이 기기에 저장된 내용 열기</button>`:''}`:'<p class="who">아직 로그인 설정이 끝나지 않았어요.</p>'}
 <p class="lmsg" id="lmsg" role="status">${esc(LMSG)}</p></div>`},
-home(){const r=routes();return `<div class="hm"><button class="hc a" data-go="prep">${TKO}<b>비행 준비</b><span>${r.length?'저장된 노선 '+r.length+'개':'공항을 골라 시작'}</span></button><button class="hc b" data-go="pack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2zm0 4h6V5H9zm2 9.2l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4z"/></svg><b>준비물</b><span>${PACK.g.map(g=>esc(g.n.replace(' 준비물',''))+' '+g.items.filter(x=>x.c).length+'/'+g.items.length).join('<br>')}</span></button><button class="hc c" data-go="desk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm-2 8v9h14v-9zm2 2h4v4H7z"/></svg><b>스케줄 · 회사정보</b><span>${(q=>q?`다음 비행 ${+q.ds.slice(5,7)}/${+q.ds.slice(8)} ${esc(q.f.c)}${q.f.b?' '+esc(q.f.a)+'-'+esc(q.f.b):''}`:'식권 · 리무진 · 교통비')(nextDuty())}</span></button></div>${r.length?`<h3 class="gh">최근 노선</h3>${r.slice(0,6).map(rrow).join('')}`:''}${trList().length?`<button class="lnk trl" data-go="trash">되살리기함 ${trList().length}</button>`:''}`},
+home(){const r=routes(),nx=nxCard();return `<div class="rcn"><span>드라이브와 연결이 끊겼어요. 적은 내용은 이 기기에 저장돼 있어요.</span><button class="add" data-a="relog">다시 연결</button></div>${nx}<div class="hm"><button class="hc a" data-go="prep">${TKO}<b>비행 준비</b><span>${r.length?'저장된 노선 '+r.length+'개':'공항을 골라 시작'}</span></button><button class="hc b" data-go="pack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a2 2 0 0 1 2 2v2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2V5a2 2 0 0 1 2-2zm0 4h6V5H9zm2 9.2l5.2-5.2-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4z"/></svg><b>준비물</b><span>${PACK.g.map(g=>esc(g.n.replace(' 준비물',''))+' '+g.items.filter(x=>x.c).length+'/'+g.items.length).join('<br>')}</span></button><button class="hc c" data-go="desk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zm-2 8v9h14v-9zm2 2h4v4H7z"/></svg><b>스케줄 · 회사정보</b><span>${(q=>q?`다음 비행 ${+q.ds.slice(5,7)}/${+q.ds.slice(8)} ${esc(q.f.c)}${q.f.b?' '+esc(q.f.a)+'-'+esc(q.f.b):''}`:'식권 · 리무진 · 교통비')(nx?null:nextDuty())}</span></button></div>${r.length?`<h3 class="gh">최근 노선</h3>${r.slice(0,6).map(rrow).join('')}`:''}${trList().length?`<button class="lnk trl" data-go="trash">되살리기함 ${trList().length}</button>`:''}`},
 desk(){return `<div class="seg"><button data-a="dt" data-v="sch"${DT==='sch'?' aria-pressed="true"':''}>스케줄</button><button data-a="dt" data-v="info"${DT==='info'?' aria-pressed="true"':''}>회사정보</button></div>${DT==='sch'?schView():deskCards().map(c=>`<details class="card dk" data-dk="${esc(c.id)}"${DO_[c.id]?' open':''}><summary><b>${esc(c.t)}</b></summary>${imgsOf(c)}${cardHtml(c.b)}<button class="lnk" data-a="edc" data-id="${esc(c.id)}">고치기</button></details>`).join('')+(deskCards().length?'':'<p class="mu ct">식권 가격, 리무진 시간표처럼 자주 찾는 정보를 사진 그대로 넣어 두세요.</p>')+'<div class="adr"><button class="add" data-a="imadd">+ 이미지 올리기</button><button class="add" data-a="edc">+ 글로 적기</button></div>'}`},
 trash(){const l=trList();return `<p class="mu">지운 후기, 노선, 회사정보가 여기에 남아 있어요. 직접 없애기 전에는 사라지지 않아요.</p>${l.map(t=>`<div class="card trc"><small>${({v:'후기',r:'노선',d:'회사정보'})[t.k]} · ${new Date(t.at).toLocaleDateString('ko-KR',{month:'long',day:'numeric'})}에 지움</small><b>${esc(t.n)}</b>${t.k==='v'&&t.d.t?`<p>${esc(t.d.t)}</p>`:''}<div class="trb"><button class="add" data-a="tres" data-id="${esc(t.id)}">되살리기</button><button class="lnk" data-a="tdel" data-id="${esc(t.id)}">영구 삭제</button></div></div>`).join('')||'<p class="mu ct">비어 있어요</p>'}`},
 prep(){const gs=myAp().map(x=>x.g);if(AR&&!gs.includes(AR))AR='';return `<div class="aqr"><input id="aq" type="search" placeholder="내 공항 검색" value="${esc(AQ)}" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"><button class="add" data-a="apopen" aria-expanded="${AD}">${AD?'닫기':'+ 공항 추가'}</button></div>
@@ -261,7 +261,10 @@ document.addEventListener('click',e=>{
  else if(a==='deldep'){CFG.deps=CFG.deps.filter(x=>x!==b.dataset.ap);sv();go()}
  else if(a==='delr')delRoute(cur);
  else if(a==='packoff'){const u=snap('체크를 모두 풀었어요');PACK.g[+b.dataset.g].items.forEach(x=>{x.c=false});sv();go();u()}
- else if(a==='newfl'){const u=snap('새 비행으로 비웠어요');S.info.at='';S.info.ac='';S.info.cr=[{n:'',e:'',d:'C'}];['o','i'].forEach(x=>['k','n','f'].forEach(k=>S.memo[x][k].forEach(r=>{r.c=false})));sv();go();u()}
+ else if(a==='newfl')newFl();
+ else if(a==='dfill')dutyFill();
+ else if(a==='crv')crvOpen(+b.dataset.i);
+ else if(a==='relog')login();
  else if(a==='login')login();
  else if(a==='local'&&window.FP_PREVIEW){ACC=null;enter()}
  else if(a==='cached'){const k=lsG('fp2acct');if(k){ACC=k;enter()}}
@@ -627,11 +630,11 @@ const SCOPE='https://www.googleapis.com/auth/drive.file',API='https://www.google
 let TOK=null,syncing=false,again=false,sT,ST='';
 var LMSG='';
 const STT={ok:'저장됨',busy:'저장 중',off:'오프라인',need:'다시 연결',err:'저장 오류',full:'저장 공간 부족',local:'이 기기만'};
-const status=s=>{ST=s;const c=$('#chip');c.dataset.s=s;$('#sv').textContent=STT[s]||''};
+const status=s=>{ST=s;document.body.dataset.st=s;const c=$('#chip');c.dataset.s=s;$('#sv').textContent=STT[s]||''};
 const lmsg=t=>{LMSG=t;const e=$('#lmsg');if(e)e.textContent=t;else if(t)toast(t,'',null,5000)};
 const tokOk=()=>TOK&&TOK.exp>Date.now()+30000;
-try{TOK=JSON.parse(sessionStorage.getItem('fptok'))}catch(e){}
-const setTok=t=>{TOK=t;try{t?sessionStorage.setItem('fptok',JSON.stringify(t)):sessionStorage.removeItem('fptok')}catch(e){}};
+try{TOK=JSON.parse(localStorage.getItem('fptok')||sessionStorage.getItem('fptok'))}catch(e){}
+const setTok=t=>{TOK=t;try{sessionStorage.removeItem('fptok');t?localStorage.setItem('fptok',JSON.stringify(t)):localStorage.removeItem('fptok')}catch(e){}};
 /* 구글 로그인: 구글 화면으로 이동했다가 돌아온다(팝업을 쓰지 않아 홈 화면 앱에서도 동작).
    돌아온 주소의 토큰은 읽자마자 주소창에서 지우고, state가 맞을 때만 받아들인다. */
 const HOMEURL=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
@@ -676,12 +679,50 @@ async function sync(){
    else{const bd='fp'+Math.random().toString(36).slice(2);r=await api(UP+'?uploadType=multipart&fields=id,headRevisionId',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:'--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:FNAME,mimeType:'application/json',appProperties:{fp:'data'}})+'\r\n--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+body+'\r\n--'+bd+'--'})}
    const j=await r.json();if(!same())return;DB.fid=j.id;DB.rev=j.headRevisionId;if(edits===e0)DB.dirty=false;else again=true;keep();
   }
-  status('ok');imUp();
+  status('ok');imUp().then(bkRun);
  }catch(e){if(e.st===401){setTok(null);status('need')}else status(navigator.onLine&&e.name!=='TypeError'?'err':'off');again=false}
  finally{syncing=false;if(next||again){again=false;clearTimeout(sT);sT=setTimeout(sync,next||300)}}
 }
 const enter=()=>{openStore();AUTH=true;LMSG='';if(!location.hash||location.hash==='#')history.replaceState(null,'','#home');go(1);if(ACC){status(tokOk()?'busy':navigator.onLine?'need':'off');sync()}else status('local')};
 const leave=()=>{imWipe(skey()+'|');clearTimeout(tm);clearTimeout(sT);lsS('fp1',null);lsS(skey(),null);lsS('fp2acct',null);setTok(null);AUTH=false;ACC=null;cur=null;S=null;history.replaceState(null,'','#home');go(1)};
+/* ===== v18: 다음 비행 · 비울 항목 고르기 · 자동 백업 · 지난 후기 ===== */
+const mdk=ds=>+ds.slice(5,7)+'월 '+ +ds.slice(8)+'일 ('+WK[new Date(ds+'T00:00').getDay()]+')',dgap=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+const TZX={RGN:390,MNL:480,CEB:480,CRK:480,KLO:480,MPH:480,TAG:480,SIN:480,KUL:480,PEN:480,BKI:480,DPS:480,GUM:600,SPN:600,KTM:345,DEL:330,CMB:330},TZR={KR:540,JP:540,CN:480,SE:420,OT:480};
+const tzOf=c=>{const a=APL.find(x=>x.c===c);return a?(TZX[c]||TZR[a.g]):null};
+const zul=(t,ap)=>{const o=tzOf(ap);if(o==null||!t)return '';const m=(tmin(t)-o+2880)%1440;return String(Math.floor(m/60)).padStart(2,'0')+String(m%60).padStart(2,'0')};
+const allDuty=()=>{const t=today0(),L=[];schM().forEach(m=>{if(m<t.slice(0,7))return;const d=(val('sch/'+m)||{}).d||{};for(let i=1;i<32;i++){const ds=m+'-'+String(i).padStart(2,'0');if(ds>=t)(d[i]||[]).map(duty).forEach(q=>{if(q.k==='fl'&&q.b)L.push({...q,ds})})}});return L};
+const pairOf=(L,i)=>{const o=L[i],b=L.slice(i+1).find(q=>q.a===o.b&&q.b===o.a&&dgap(o.ds,q.ds)<8);return {o,b}};
+const nxCard=()=>{const L=allDuty();if(!L.length)return '';const {o,b}=pairOf(L,0),n=dgap(today0(),o.ds),f=q=>`<span class="nxf"><b>${esc(q.c)}</b> ${esc(q.a)} → ${esc(q.b)}${q.t1?`<em>${q.t1} - ${q.t2}</em>`:''}</span>`;
+ return `<button class="nx" data-go="r/${rtOf(o.a,o.b)}/info"><small>다음 비행 · ${mdk(o.ds)}<i>${n===0?'오늘':n===1?'내일':n+'일 뒤'}</i></small>${f(o)}${b?f(b):''}</button>`};
+/* 이 노선의 다음 스케줄로 편명과 UTC 시각 채우기 */
+const dutyOf=()=>{const L=allDuty(),dp=cur.slice(0,3),ar=cur.slice(4),i=L.findIndex(q=>q.a===dp&&q.b===ar);return i<0?null:pairOf(L,i)};
+const fr18=(q)=>{const a=zul(q.t1,q.a),b=zul(q.t2,q.b);return {n:q.c.replace(/\D/g,''),u:a&&b?a+'-'+b:'',on:true}};
+const dutyBar=()=>{const p=dutyOf();if(!p)return '';const W=[fr18(p.o),p.b?fr18(p.b):null],F=S.info.fl,ok=W.every((w,i)=>!w||(F[i]&&F[i].n===w.n&&F[i].on===true&&(!w.u||F[i].u===w.u)));
+ return `<div class="dbar"><span><small>스케줄 · ${mdk(p.o.ds)}</small>${W.filter(Boolean).map(w=>`<b>KE${w.n}</b> ${w.u||'시간 없음'}`).join('<br>')}</span>${ok?'<em>채워져 있어요</em>':'<button class="add" data-a="dfill">채우기</button>'}</div>`};
+const dutyFill=()=>{const p=dutyOf();if(!p)return;const u=snap('스케줄대로 채웠어요'),F=S.info.fl,W=[fr18(p.o),p.b?fr18(p.b):null].map((w,i)=>{if(!w)return F[i]||{n:'',u:'',on:false};if(!w.u){const h=F.find(r=>r.n===w.n);w.u=h?h.u:''}return w});
+ S.info.fl=W.concat(F.filter((r,i)=>(r.n||r.u)&&!W.some(w=>w===r||(w.n&&w.n===r.n))).map(r=>({...r,on:false})));sv();go();u()};
+/* 새 비행: 비울 것을 고른다 */
+const NF=[['info','기종 · 기체 · Crew',1],['ck','메모 빗금 풀기',1],['v','VOR U/S',1],['ci','CI',1],['am','AMPS',1],['rq','RQF',1],['tm','Time',1],['fu','Fuel',1],['fl','Init ALT',0]];
+const newFl=()=>{const m=S.memo,vals=k=>k==='info'?[S.info.ac&&'HL'+S.info.ac,...S.info.cr.map(x=>x.n)].filter(Boolean).join(' · '):k==='ck'?(n=>n?n+'개':'')(['o','i'].reduce((s,x)=>s+['k','n','f'].reduce((q,f)=>q+m[x][f].filter(r=>r.c).length,0),0)):['o','i'].map(x=>k==='v'?['v1','v2','v3','v4'].map(q=>m[x][q]).filter(Boolean).join(' '):m[x][k]).filter(Boolean).join(' / '),
+ pr=CFG.nf||{};
+ openSh('새 비행으로 비우기','비울 것만 골라 주세요. 주파수와 메모 내용은 지워지지 않아요.',`<div class="nfl">${NF.map(([k,n,d])=>`<label class="cki"><input type="checkbox" data-nf="${k}"${(pr[k]!=null?pr[k]:d)?' checked':''}><span>${n}<small>${esc(vals(k))||'비어 있음'}</small></span></label>`).join('')}</div>`,[['고른 것 비우기',()=>{const c={};sh.querySelectorAll('[data-nf]').forEach(e=>{c[e.dataset.nf]=e.checked?1:0});const u=snap('새 비행으로 비웠어요');CFG.nf=c;
+  if(c.info){S.info.at='';S.info.ac='';S.info.cr=[{n:'',e:'',d:'C'}]}['o','i'].forEach(x=>{const q=S.memo[x];if(c.ck)['k','n','f'].forEach(f=>q[f].forEach(r=>{r.c=false}));if(c.v)['v1','v2','v3','v4'].forEach(k=>{if(q[k])q[k]=''});['ci','am','rq','tm','fu','fl'].forEach(k=>{if(c[k]&&q[k])q[k]=''})});
+  closeSh();sv();go();u()}]])};
+/* 같이 비행한 분의 지난 후기 */
+const pastOf=x=>REV.filter(r=>!(r.d===today()&&r.r===cur)&&[r,...(r.cx||[])].some(q=>(nmz(x.c)&&nmz(q.c)===nmz(x.c))||(nmz(x.e)&&nmz(q.e)===nmz(x.e)))).sort((a,b)=>String(b.d||'')<String(a.d||'')?-1:1);
+const crvH=()=>others().map((x,i)=>{const l=pastOf(x);return l.length?`<button class="crb" data-a="crv" data-i="${i}"><b>${esc(x.c||x.e)}</b><span>지난 후기 ${l.length}개<small>최근 ${esc(l[0].d||'날짜 없음')} ${esc(l[0].r||'')}</small></span>${CHV}</button>`:''}).join('');
+const crvOpen=i=>{const x=others()[i];if(!x)return;openSh((x.c||x.e)+' · 지난 후기','',pastOf(x).map(r=>`<div class="crr"><b>${esc(r.d||'날짜 없음')} <span>${esc(r.r||'')}</span></b>${[r.osd,r.os,r.isd,r.is].filter(Boolean).length?`<small>${esc([r.osd,r.os,r.isd,r.is].filter(Boolean).join(' · '))}</small>`:''}<p>${esc(r.t||'적은 내용이 없어요')}</p></div>`).join(''),[]);const n=sh.querySelector('[data-sh=x]');if(n)n.textContent='닫기'};
+document.addEventListener('input',e=>{if(/^info\.cr\./.test((e.target.dataset||{}).p||'')){const c=$('#crv');if(c)c.innerHTML=crvH()}});
+/* 자동 백업: 하루 한 번, 최근 14개. 이 앱이 만든 백업 파일만 정리한다 */
+const BKQ=encodeURIComponent("appProperties has { key='fp' and value='bak' } and trashed=false and 'me' in owners"),bkBody=()=>JSON.stringify({app:'flight-prep',v:2,c:DB.c});let bkG=false;
+const bkList=async()=>((await (await api(API+'files?spaces=drive&orderBy=createdTime desc&pageSize=100&fields=files(id,name,createdTime,size)&q='+BKQ)).json()).files||[]).filter(f=>/^비행준비 백업 \d{4}-\d\d-\d\d\.json$/.test(f.name||'')).sort((a,b)=>a.name<b.name?1:-1);
+const bkRun=async()=>{if(bkG||!ACC||!tokOk()||!navigator.onLine)return;const t=today0(),k='fpbk:'+ACC.email,who=ACC.email;if(lsG(k)===t||!cellsOf('r/').length)return;bkG=true;
+ try{const n='비행준비 백업 '+t+'.json',l=await bkList();if(!ACC||ACC.email!==who)return;if(!l.some(f=>f.name===n)){const bd='fp'+Math.random().toString(36).slice(2);await api(UP+'?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body:'--'+bd+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:n,mimeType:'application/json',appProperties:{fp:'bak'}})+'\r\n--'+bd+'\r\nContent-Type: application/json\r\n\r\n'+bkBody()+'\r\n--'+bd+'--'});
+   for(const f of l.slice(13))await api(API+'files/'+f.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{"trashed":true}'})}lsS(k,t)}catch(e){}finally{bkG=false}};
+const bkOpen=async()=>{dm.hidden=true;const row=(id,d,s)=>`<button class="rr" data-bk="${esc(id)}"><b>${esc(d)}</b><span><small>${esc(s)}</small></span>${CHV}</button>`,sub='하루 한 번 저절로 저장되고 최근 14일치를 보관해요. 가져와도 그 뒤에 새로 만든 것은 지워지지 않아요.';let L=[],get;
+ if(window.FP_PREVIEW&&!ACC){const x=lsG('fpbkl')||{};L=Object.keys(x).sort().reverse().map(d=>[d,d,'예시']);get=async id=>JSON.stringify(x[id])}
+ else{if(!ACC||!tokOk()||!navigator.onLine){openSh('자동 백업','드라이브에 연결된 뒤에 볼 수 있어요. 위쪽의 다시 연결을 눌러 주세요.','');return}openSh('자동 백업',sub,'<p class="mu">불러오는 중…</p>');try{L=(await bkList()).map(f=>[f.id,f.name.slice(8,18),f.size?Math.max(1,Math.round(f.size/1024))+'KB':''])}catch(e){openSh('자동 백업','목록을 불러오지 못했어요. 잠시 뒤 다시 해 주세요.','');return}get=async id=>(await api(API+'files/'+id+'?alt=media')).text()}
+ openSh('자동 백업',sub,L.map(r=>row(...r)).join('')||'<p class="mu">아직 저장된 백업이 없어요.</p>');sh.querySelectorAll('[data-bk]').forEach(b=>{b.onclick=async()=>{try{const t=await get(b.dataset.bk);const o=JSON.parse(t);if(Object.keys(o.c).every(k=>!o.c[k]||o.c[k].d==null||(DB.c[k]&&JSON.stringify(DB.c[k].d)===JSON.stringify(o.c[k].d)))){toast('지금 내용과 똑같아요','',null,4000);return}closeSh();dmImp(t)}catch(e){toast('백업을 열지 못했어요','',null,4000)}}})};
 /* 계정 · 백업 창 */
 const dm=$('#dm'),dmsg=t=>{$('#dmm').textContent=t};
 const dmImp=txt=>{try{const o=JSON.parse(txt);if(o&&o.type==='pack'){packOpen(o);return}let c=null;if(o&&o.v===2&&o.c)c=o.c;else{const s=o&&o.S?o.S:o;if(!s||!s.info||!s.memo)throw 0;c=cells(s,1)}const K=Object.keys(c).filter(k=>c[k]&&c[k].d!=null);if(!K.length)throw 0;commit();const b4={...DB.c},ch=K.filter(k=>!b4[k]||b4[k].d==null||JSON.stringify(b4[k].d)!==JSON.stringify(c[k].d)),ow=ch.filter(k=>b4[k]&&b4[k].d!=null).length;
@@ -694,6 +735,7 @@ document.addEventListener('click',e=>{
  if(e.target===dm){dm.hidden=true;return}
  const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
  if(m==='close')dm.hidden=true;
+ else if(m==='baks')bkOpen();
  else if(m==='copy'){const t=JSON.stringify({app:'flight-prep',v:2,c:DB.c}),bad=()=>{const x=$('#dmt');x.hidden=false;x.value=t;x.focus();x.select();dmsg('자동 복사가 안 돼요. 위 글자를 모두 선택해 복사해 주세요')};try{navigator.clipboard.writeText(t).then(()=>dmsg('복사했어요. 옮길 곳의 ⋯ 메뉴에서 붙여넣어 가져오기를 눌러 주세요'),bad)}catch(x){bad()}}
  else if(m==='paste'){const x=$('#dmt');if(x.hidden||!x.value.trim()){x.hidden=false;x.focus();dmsg('붙여 넣은 뒤 한 번 더 눌러 주세요')}else{dmImp(x.value);if(dm.hidden){x.value='';x.hidden=true}}}
  else if(m==='save'){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'flight-prep',v:2,c:DB.c})],{type:'application/json'}));a.download='flight-prep-backup-'+new Date().toLocaleDateString('sv')+'.json';document.body.appendChild(a);a.click();a.remove();dmsg('백업 파일을 저장했어요')}catch(x){dmsg('파일을 저장하지 못했어요')}}
@@ -706,7 +748,7 @@ document.addEventListener('visibilitychange',()=>{if(!AUTH)return;if(document.hi
 const ret=back(),ac0=lsG('fp2acct');hp=location.hash;
 if(ret&&ret.msg)LMSG=ret.msg;
 if(ret&&ret.tok){go();signIn(ret.tok)}
-else if(ac0&&window.FP_CLIENT_ID&&(tokOk()||!navigator.onLine)){ACC=ac0;enter()}else go();
+else if(ac0&&window.FP_CLIENT_ID){ACC=ac0;enter()}else go();
 if(document.fonts)document.fonts.ready.then(()=>document.querySelectorAll('[data-fw]').forEach(fitW));
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').then(r=>{r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('새 버전이 준비됐어요','새로고침',()=>{commit();location.reload()})})})}).catch(()=>{});
 })();
